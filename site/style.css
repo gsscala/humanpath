@@ -263,15 +263,6 @@ th small { display: block; font-size: 0.875rem; line-height: 1.3; color: var(--s
 .ours td:last-child { box-shadow: 1rem 0 var(--tint); }
 .note { margin-top: 1.25rem; font-size: 0.9375rem; color: var(--soft); }
 .comparison h3 { margin-top: 3.5rem; }
-.caveats {
-  columns: 2;
-  column-gap: 5rem;
-  margin-top: 1rem;
-  padding-left: 1.1em;
-}
-.caveats li { break-inside: avoid; margin-bottom: 0.75rem; }
-.caveats li::marker { color: var(--pink); }
-.caveats + .measure { margin-top: 1rem; }
 
 /* Scrolling has a test area of its own, on the same green as the first screen. */
 .scrolling { scroll-margin-top: -6rem; }
@@ -343,9 +334,9 @@ th small { display: block; font-size: 0.875rem; line-height: 1.3; color: var(--s
 .others :is(th, td) { padding-block: 0.8rem; vertical-align: top; }
 .others small { max-width: 52rem; margin-top: 0.25rem; line-height: 1.5; }
 
-.ending { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 5rem; }
+.note + .measure { margin-top: 1rem; }
 .ending h2 { font-size: 1.75rem; }
-.ending p { max-width: 34rem; margin-top: 0.75rem; }
+.ending p { max-width: 44rem; margin-top: 0.75rem; }
 
 footer {
   display: flex;
@@ -419,10 +410,9 @@ footer p:last-child { display: flex; gap: 1.5rem; }
   .t5 { --x: 80%; --y: 82%; --d: 5rem; }
   .readout { grid-template-columns: 1fr; }
   .speed { grid-row: auto; }
-  .row, .method ol, .ending { grid-template-columns: minmax(0, 1fr); }
+  .row, .method ol { grid-template-columns: minmax(0, 1fr); }
   .row { margin-top: 3.5rem; }
   .method .drawing { max-width: 20rem; }
-  .caveats { columns: 1; }
   td, thead th + th { width: 3.9rem; padding-left: 0.5rem; }
   .with-drawings { display: block; }
   .with-drawings :is(thead, tbody) { display: block; }

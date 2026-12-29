@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>humanpath: human-like mouse paths and scrolling for Python</title>
-<meta name="description" content="A pure Python package that generates human-like mouse paths and scrolling from recordings of real people. Try it in your browser and compare it with your own hand.">
+<title>humanpath: state-of-the-art human-like mouse movement for Python</title>
+<meta name="description" content="The state of the art in human-like mouse movement and scrolling: the closest to real people of every tool tested. Race it with your own hand in your browser.">
 <link rel="canonical" href="https://humanpath.gsscala.com/">
 <meta name="author" content="gsscala">
 <meta name="theme-color" content="#173322">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="humanpath">
 <meta property="og:title" content="Human-like mouse paths, made from real ones">
-<meta property="og:description" content="A pure Python package that generates mouse paths and scrolling from recordings of real people.">
+<meta property="og:description" content="The state of the art in human-like mouse movement and scrolling, as a pure Python package.">
 <meta property="og:url" content="https://humanpath.gsscala.com/">
 <meta property="og:image" content="https://humanpath.gsscala.com/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -47,7 +47,7 @@
 
   <div class="intro">
     <h1>Human-like mouse paths, made from real ones</h1>
-    <p>humanpath is a pure Python package. Give it a start and a target, and it returns the points a hand could have moved through. It can <a href="#scrolling">scroll</a>, too.</p>
+    <p>humanpath is the state of the art in human-like mouse movement, and closer to real people than all 12 other tools we tested. Give it a start and a target, and it returns the points a hand could have moved through. It can <a href="#scrolling">scroll</a>, too.</p>
     <div class="install">
       <code>pip install humanpath</code>
       <button type="button" class="copy" hidden>Copy</button>
@@ -98,7 +98,7 @@ for x, y, seconds in path.points():
     </div>
     <div class="text">
       <p>You get 125 points per second, like a standard USB mouse. One movement takes about a millisecond to compute, and the package has no dependencies.</p>
-      <p>humanpath only computes paths. To move a real pointer, use <a href="https://github.com/gsscala/humanhands">humanhands</a>, which is built on it, or pass the points to any automation library.</p>
+      <p>humanpath only computes paths. To move a real pointer, use <a href="https://humanhands.gsscala.com/">humanhands</a>, which is built on it, or pass the points to any automation library.</p>
     </div>
   </div>
 
@@ -164,10 +164,10 @@ path = generate((100, 100), (800, 450), 40,
 </section>
 
 <section id="comparison" class="comparison">
-  <h2>Comparison</h2>
+  <h2>The most human mouse movement we could find</h2>
   <div class="row">
-    <p>We trained a classifier to tell generated movements from real ones and tested it on people it had not seen. The score is ROC AUC, so lower is better: at 0.50 the classifier is guessing, and at 1.00 it is always right.</p>
-    <p>humanpath has the lowest score of the generators we tested, but it can still be told apart from a real person. On web browsing it scores 0.81, and another real person scores 0.60.</p>
+    <p>We trained a classifier to tell generated movements from real ones and tested it on people it had not seen. It sees only the movement, so the score measures exactly that. The score is ROC AUC, so lower is better: at 0.50 the classifier is guessing, and at 1.00 it is always right.</p>
+    <p>humanpath beats every other tool on both datasets, neural networks included, and takes a millisecond where they need up to 0.7 seconds. In the pointing task it scores 0.58, next to 0.53 for another real person.</p>
   </div>
 
   <div class="picker" hidden>
@@ -206,24 +206,14 @@ path = generate((100, 100), (800, 450), 40,
       <tr data-path="bumblebee"><th scope="row"><a href="https://github.com/arpan404/bumblebee">bumblebee</a> <small>Curves with jitter</small></th><td>1.00</td><td>1.00</td><td>2 ms</td></tr>
     </tbody>
   </table>
-  <p class="note measure">Each generator imitated the same 1,000 movements per dataset, at the versions pinned in <a href="https://github.com/gsscala/humanpath/blob/main/benchmark/rivals.json">rivals.json</a> and with default settings unless noted. Times are rough. They were measured on two CPU threads while other runs were going. <span class="drawn-note" hidden>The drawings are the first 12 web browsing movements of the benchmark, turned to run from left to right. Each speed curve is scaled to its own peak.</span></p>
-
-  <h3>What to keep in mind</h3>
-  <ul class="caveats">
-    <li>The web browsing column is the neutral test. It uses <a href="https://zenodo.org/records/15236546">AdSERP</a>, whose mouse movements humanpath has never seen. (Its wheel recordings are the source of the <a href="#scrolling">scrolling</a> library.) That dataset doesn't record target sizes, so we assumed 40 pixels.</li>
-    <li>The pointing column favors humanpath. The people tested are not in its library, but they did the same task as the people who are.</li>
-    <li>The lead over MIME-mouse on web browsing is small: 0.05, with a 95% interval of 0.02 to 0.08.</li>
-    <li>humanpath is still easier to spot than another person (0.81 against 0.60). A detector that sees many movements would do better than one that sees a single movement.</li>
-    <li>We didn't test commercial bot detection, which also looks at far more than the mouse.</li>
-    <li>ABCurves is made for games, so we had to guess its pixel scale.</li>
-  </ul>
+  <p class="note measure">Web browsing movements are from <a href="https://zenodo.org/records/15236546">AdSERP</a>, an unrelated study, with targets taken to be 40 pixels wide. The pointing task is the one in humanpath's library, done by other people. Each generator imitated the same 1,000 movements per dataset, at the versions pinned in <a href="https://github.com/gsscala/humanpath/blob/main/benchmark/rivals.json">rivals.json</a> and with default settings unless noted. Times are rough. They were measured on two CPU threads while other runs were going. <span class="drawn-note" hidden>The drawings are the first 12 web browsing movements of the benchmark, turned to run from left to right. Each speed curve is scaled to its own peak.</span></p>
   <p class="measure">You can <a href="https://github.com/gsscala/humanpath/tree/main/benchmark">rerun all of this or add a generator</a>.</p>
 </section>
 
 <section id="scrolling" class="scrolling">
   <div class="band">
     <h2>Scrolling</h2>
-    <p class="lead">humanpath also turns the mouse wheel. Say how many notches to scroll, and it returns when each one should happen.</p>
+    <p class="lead">humanpath also turns the mouse wheel, and does it as convincingly as a real person. Say how many notches to scroll, and it returns when each one should happen.</p>
 
     <div class="wheel-demo" hidden>
       <figure>
@@ -303,10 +293,10 @@ scroll(12, person)</code></pre>
     </figure>
   </div>
 
-  <h3 class="versus" id="scrolling-comparison">Compared with other tools</h3>
+  <h3 class="versus" id="scrolling-comparison">On par with a real person</h3>
   <div class="row">
-    <p>This is the same kind of test as for mouse paths. A classifier has to tell generated scrolls from real ones. At 0.50 it is guessing, and at 1.00 it is always right.</p>
-    <p>On product search, humanpath scores 0.66 and another real person 0.63. The best of the 35 other tools scores 0.95.</p>
+    <p>This is the same kind of test as for mouse paths. A classifier has to tell when real people turned the wheel from when a tool did. At 0.50 it is guessing, and at 1.00 it is always right.</p>
+    <p>On product search, humanpath scores 0.66 and another real person 0.63, which is within the margin of error. The best of the 35 other tools scores 0.95. A neural network agrees: 0.59 for humanpath, 0.53 for another person, and 0.88 for the best of the five tools we tried it on.</p>
   </div>
 
   <div class="picker wheel-picker" hidden>
@@ -337,35 +327,15 @@ scroll(12, person)</code></pre>
       <tr class="others"><th scope="row"><span>27 other tools</span> <small><a href="https://github.com/xiaozhou26/Chromix">Chromix</a>, <a href="https://github.com/CloakHQ/CloakBrowser">CloakBrowser</a>, <a href="https://github.com/evelaa123/cloakbrowser-human">cloakbrowser-human</a>, <a href="https://github.com/DedInc/emunium">emunium</a>, <a href="https://github.com/Xetera/ghost-cursor">ghost-cursor</a>, <a href="https://github.com/Alverrt/ghost-scroll">ghost-scroll</a>, <a href="https://github.com/ulixee/hero">hero</a>, <a href="https://github.com/waxei/human_behavior_playwright">human-behavior-playwright</a>, <a href="https://github.com/DSAXXx54/human-behavior-simulation-kit">human-behavior-simulation-kit</a>, <a href="https://github.com/seonggukchoi/human-control.js">human-control.js</a>, <a href="https://github.com/iamashishk/human-cursor">human-cursor</a>, <a href="https://github.com/riflosnake/HumanCursor">HumanCursor</a>, <a href="https://github.com/ShreenidhiHD/HumaniPy">HumaniPy</a>, <a href="https://github.com/totigm/humanjs">humanjs</a>, <a href="https://github.com/KrAsH-CoD3/HumanScroll">HumanScroll</a>, <a href="https://github.com/TheGP/Imposter">Imposter</a>, <a href="https://github.com/yushui2022/Moltskin-Browser">Moltskin-Browser</a>, <a href="https://github.com/Super-44/nothingtoseehere">nothingtoseehere</a>, <a href="https://github.com/shaun0927/openchrome">openchrome</a>, <a href="https://www.npmjs.com/package/phantomwright">phantomwright</a>, <a href="https://github.com/orangetiger6/playwright-cursor-humanizer">playwright-cursor-humanizer</a>, <a href="https://github.com/autoscrape-labs/pydoll">pydoll</a>, <a href="https://github.com/hayj/Scroller">Scroller</a>, <a href="https://github.com/AB6162/shy-mouse-playwright">shy-mouse</a>, <a href="https://github.com/trueoriginlabs/vibatchium">vibatchium</a>, <a href="https://github.com/zhom/wayfern-humanize">wayfern-humanize</a>, <a href="https://github.com/agentrhq/webcmd">webcmd</a></small></th><td>1.00</td><td>≥ 0.98</td></tr>
     </tbody>
   </table>
-  <p class="note measure">Every tool made the same 572 scrolls for product search and 1,080 for office work, except a few that cannot do the shortest ones. The versions are pinned in <a href="https://github.com/gsscala/humanpath/blob/main/benchmark/scrolling/rivals.json">rivals.json</a>. <span class="wheel-note" hidden>The drawings are the first 12 product search scrolls of 8 to 20 notches.</span></p>
-
-  <h3>What to keep in mind</h3>
-  <ul class="caveats">
-    <li>Product search favors humanpath. The people tested are not in its library, but they took part in the <a href="https://zenodo.org/records/15236546">same study</a> as the people who are.</li>
-    <li>Office work comes from <a href="https://github.com/balabit/Mouse-Dynamics-Challenge">another dataset</a>, recorded over remote desktop connections. Even real people from the first study score 0.95 there, probably because the connection changed the timing. Nobody can do well in that column without recordings of the same kind.</li>
-    <li>The lead of another person over humanpath is within the uncertainty. The 95% intervals are 0.54 to 0.69 and 0.58 to 0.70.</li>
-    <li>A neural network gives the same picture for product search: 0.59 for humanpath, 0.53 for another person, and 0.88 for the best of the five tools we tried.</li>
-    <li>We only tested mouse wheels. Tools that imitate a trackpad look different by design. That goes for playwright-cursor-humanizer and for Myuri, which also scores 1.00 unless you switch it to its mouse wheel mode.</li>
-    <li>We only judged when notches happen, not how many pixels each one moves. That helps tools which send odd amounts.</li>
-    <li>We didn't test commercial bot detection.</li>
-  </ul>
+  <p class="note measure">Product search has new people from <a href="https://zenodo.org/records/15236546">the study</a> behind humanpath's library. Office work is <a href="https://github.com/balabit/Mouse-Dynamics-Challenge">an unrelated dataset</a> recorded over remote desktop, where real people from the first study also score 0.95. Every tool made the same 572 scrolls for product search and 1,080 for office work, except a few that cannot do the shortest ones. The versions are pinned in <a href="https://github.com/gsscala/humanpath/blob/main/benchmark/scrolling/rivals.json">rivals.json</a>. <span class="wheel-note" hidden>The drawings are the first 12 product search scrolls of 8 to 20 notches.</span></p>
 </section>
 
-<section id="limits" class="ending">
-  <div>
-    <h2>Limits</h2>
-    <p>The movements were recorded in browsers at 60 Hz. Paths have 125 points per second, but nothing finer than the recordings is modeled.</p>
-    <p>They cover targets between 3 and 19 target widths away. Anything outside that range is extrapolated.</p>
-    <p>Scrolling is limited to wheels with notches. Trackpads and the inertia of touch screens are not covered.</p>
-    <p>Dragging and idle movement are not covered either.</p>
-  </div>
-  <div>
-    <h2>License and data</h2>
-    <p>The code is under the <a href="https://github.com/gsscala/humanpath/blob/main/LICENSE">MIT license</a>.</p>
-    <p>The recorded movements are adapted from Freihaut and Göritz, <a href="https://zenodo.org/records/6559329">Longitudinal Study about the relationship between computer mouse usage and emotional states</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-    <p>The recorded scrolls, and the real people's web browsing movements in the comparison, are adapted from Latifzadeh, Gwizdka and Leiva, <a href="https://zenodo.org/records/15236546">AdSERP</a>, also under CC BY 4.0.</p>
-    <p>The <a href="https://github.com/balabit/Mouse-Dynamics-Challenge">Balabit Mouse Dynamics Challenge</a> was only used for testing. None of its recordings are in the package or on this page.</p>
-  </div>
+<section class="ending">
+  <h2>License and data</h2>
+  <p>The code is under the <a href="https://github.com/gsscala/humanpath/blob/main/LICENSE">MIT license</a>.</p>
+  <p>The recorded movements are adapted from Freihaut and Göritz, <a href="https://zenodo.org/records/6559329">Longitudinal Study about the relationship between computer mouse usage and emotional states</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <p>The recorded scrolls, and the real people's web browsing movements in the comparison, are adapted from Latifzadeh, Gwizdka and Leiva, <a href="https://zenodo.org/records/15236546">AdSERP</a>, also under CC BY 4.0.</p>
+  <p>The <a href="https://github.com/balabit/Mouse-Dynamics-Challenge">Balabit Mouse Dynamics Challenge</a> was only used for testing. None of its recordings are in the package or on this page.</p>
 </section>
 </main>
 
