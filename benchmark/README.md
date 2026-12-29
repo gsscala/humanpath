@@ -64,3 +64,7 @@ uv run benchmark/build_library.py benchmark/work/pointing.json.gz
 
 This reproduces `movements.bin` exactly. A quarter of the participants are left out of it
 and used only for the benchmark.
+
+## Notes on the comparison
+
+ABCurves is made for games, so we had to guess its pixel scale.

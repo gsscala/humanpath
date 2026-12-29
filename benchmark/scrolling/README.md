@@ -87,3 +87,8 @@ uv run benchmark/scrolling/build_library.py benchmark/scrolling/work/adserp.zip
 ```
 
 This reproduces `scrolling.bin` exactly.
+
+## Notes on the comparison
+
+Everyone recorded used a mouse wheel. Myuri by default and playwright-cursor-humanizer imitate
+a touchpad, so they look different on purpose.

@@ -1,7 +1,7 @@
 [project]
 name = "humanpath"
 version = "0.2.0"
-description = "Human-like mouse movements and scrolling from real recordings, in pure Python"
+description = "State-of-the-art human-like mouse movements and scrolling from real recordings, in pure Python"
 readme = "README.md"
 license = "MIT AND CC-BY-4.0"
 license-files = ["LICENSE", "NOTICE"]

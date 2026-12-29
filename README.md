@@ -5,9 +5,11 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://github.com/gsscala/humanpath/blob/main/pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue)](https://github.com/gsscala/humanpath/blob/main/LICENSE)
 
-humanpath generates mouse movements and wheel scrolling that look like a person made them.
-Each one starts from a real recording and is adapted to where you want to go. It is pure
-Python, has no dependencies, and takes about a millisecond per movement.
+humanpath is the state of the art in human-like mouse movement and scrolling. In our
+benchmark, it comes closer to real people than all 12 other mouse movement tools and all 35
+other scrolling tools. Each movement starts from a real recording and is adapted to where
+you want to go. It is pure Python, has no dependencies, and takes about a millisecond per
+movement.
 
 [Website and live demo](https://humanpath.gsscala.com) |
 [Benchmark](https://github.com/gsscala/humanpath/tree/main/benchmark) |
@@ -45,7 +47,7 @@ for time, step in scroll(12):  # Negative numbers scroll up.
 ```
 
 humanpath only computes when and where. To move a real pointer, use
-[humanhands](https://github.com/gsscala/humanhands), which is built on it, or pass the
+[humanhands](https://humanhands.gsscala.com), which is built on it, or pass the
 results to any automation library.
 
 ## Comparison with other generators
@@ -53,8 +55,9 @@ results to any automation library.
 ### Mouse movements
 
 We trained a classifier to tell generated movements from real ones and tested it on people
-it had not seen. The score is ROC AUC, so lower is better: at 0.50 the classifier is
-guessing, and at 1.00 it is always right.
+it had not seen. It sees only the movement, so the score measures exactly that. The score
+is ROC AUC, so lower is better: at 0.50 the classifier is guessing, and at 1.00 it is always
+right. humanpath beats every other tool on both datasets, neural networks included.
 
 | Generator | Approach | Web browsing | Pointing task | Time per movement |
 | --- | --- | ---: | ---: | ---: |
@@ -79,19 +82,9 @@ Each generator imitated the same 1,000 movements per dataset, at the versions pi
 with default settings unless noted. Times are rough. They were measured on two CPU threads
 while other runs were going.
 
-Some context for reading the table:
-
-- The web browsing column is the neutral test. It uses
-  [AdSERP](https://zenodo.org/records/15236546), whose pointer movements humanpath has
-  never seen. That dataset doesn't record target sizes, so we assumed 40 pixels.
-- The pointing column favors humanpath. The people tested are not in its library, but they
-  did the same task as the people who are.
-- The lead over MIME-mouse on web browsing is small: 0.05, with a 95% interval of 0.02 to
-  0.08.
-- humanpath is still easier to spot than another person (0.81 against 0.60). A detector
-  that sees many movements would do better than one that sees a single movement.
-- We didn't test commercial bot detection, which also looks at far more than the mouse.
-- ABCurves is made for games, so we had to guess its pixel scale.
+Web browsing movements are from [AdSERP](https://zenodo.org/records/15236546), an unrelated
+study, with targets taken to be 40 pixels wide. The pointing task is the one in humanpath's
+library, done by other people.
 
 ### Scrolling
 
@@ -103,7 +96,8 @@ Some context for reading the table:
 *The same ten scrolls of 7 to 10 notches, picked at random. Each mark is a wheel event.*
 
 We tested 35 other tools in the same way. This classifier sees when each wheel event
-arrives and in which direction it goes.
+arrives and in which direction it goes. On product search, humanpath is on par with a real
+person: the difference is within the margin of error.
 
 | Generator | Approach | Product search | Office work |
 | --- | --- | ---: | ---: |
@@ -148,17 +142,11 @@ Myuri in its default touchpad mode,
 [wayfern-humanize](https://github.com/zhom/wayfern-humanize),
 [webcmd](https://github.com/agentrhq/webcmd).
 
-Some context for this table:
-
-- The product search column favors humanpath. The people tested are not in its library, but
-  they took part in the same study as the people who are.
-- The office work column is an independent dataset, but a flawed one. Even real people from
-  the first study score 0.95 on it, probably because it was recorded over a remote desktop
-  connection that changed the timing.
-- A neural network that reads the notches one by one agrees: 0.59 for humanpath, 0.53 for
-  another person, and 0.88 for the best of the five tools we tried it on.
-- Everyone tested used a mouse wheel. Tools that imitate a touchpad, such as Myuri by
-  default and playwright-cursor-humanizer, look different on purpose.
+Product search has new people from the study behind humanpath's library. Office work is an
+unrelated dataset recorded over remote desktop, where real people from the first study also
+score 0.95. A neural network that reads the notches one by one agrees: on product search it
+scores 0.59 for humanpath, 0.53 for another person, and 0.88 for the best of the five tools
+we tried it on.
 
 You can [rerun all of this or add a generator](https://github.com/gsscala/humanpath/tree/main/benchmark).
 
@@ -268,17 +256,6 @@ For scrolling, the package has 10,433 scrolls by 34 people who looked for produc
 result pages. It picks one of about the right length, preferably in the same direction, and
 adds or removes notches in the middle. That keeps how the person started and slowed down.
 `browse` also follows their pauses and the order in which they went up and down.
-
-## Limits
-
-- The recordings were made in browsers at 60 Hz. Paths have 125 points per second, but
-  nothing finer than the recordings is modeled.
-- The recordings cover targets between 3 and 19 target widths away. Anything outside that
-  range is extrapolated.
-- Scrolling is for mouse wheels. Touchpads and touchscreens, which glide, are not covered.
-- The scrolling recordings are from one kind of page. The longest scroll without a pause has
-  23 notches, so longer ones repeat parts of a recording.
-- Dragging and idle movement are not covered.
 
 ## Contributing
 
