@@ -1,0 +1,60 @@
+{
+  "cursory": {
+    "url": "https://github.com/Vinyzu/cursory",
+    "commit": "51a40db323fec9c294af099112e2df08d8cf5086"
+  },
+  "pyclick": {
+    "url": "https://github.com/patrikoss/pyclick",
+    "commit": "bf0edd19892de54fcae0d78f65b46fd4d6f19f82"
+  },
+  "windmouse": {
+    "url": "https://github.com/AsfhtgkDavid/windmouse",
+    "commit": "50327145ab54e2b531e47188e29133bf69aaa185"
+  },
+  "HumanCursor": {
+    "url": "https://github.com/riflosnake/HumanCursor",
+    "commit": "39d33f387b953950ffc1035183c9609f7f87c2c8"
+  },
+  "HumanMoveMouse": {
+    "url": "https://github.com/TomokotoKiyoshi/HumanMoveMouse",
+    "commit": "62bf6a92fe1d625d28e3a9224e133361cf267d6d"
+  },
+  "nothingtoseehere": {
+    "url": "https://github.com/Super-44/nothingtoseehere",
+    "commit": "8f95b91ab5501303f22097dffa35020a4a77a0c2"
+  },
+  "bumblebee": {
+    "url": "https://github.com/arpan404/bumblebee",
+    "commit": "5f77f594028617b6e2aaeca86cfa6c17d3c3ba01"
+  },
+  "mousecrack": {
+    "url": "https://github.com/puffinsoft/mousecrack",
+    "commit": "6c704e432f5a2e60659ba30686007f6bf0944c68"
+  },
+  "ABCurves": {
+    "url": "https://github.com/optima-manent/ABCurves",
+    "commit": "e197441f8d343d3b4a4069c7cae20764d0953d15"
+  },
+  "MIME-mouse": {
+    "url": "https://github.com/4LAU/MIME-mouse",
+    "commit": "4bf666c8e1c1c09468d8882e4f60fdb0e3389572",
+    "files": {
+      "training/event_ar_hm_mlp.pt": {
+        "url": "https://github.com/4LAU/MIME-mouse/releases/latest/download/event_ar_hm_mlp.pt",
+        "sha256": "8ecab0d6ab36967d71a2b172d7bdc5fcf8aac8c5761739242c1fe4aa23e0cc3c"
+      },
+      "training/firsthead_q2.pt": {
+        "url": "https://github.com/4LAU/MIME-mouse/releases/latest/download/firsthead_q2.pt",
+        "sha256": "0fad789a9995b59594ae8424c351cb93dfdbc61134ecf6cd33477a3b65e25272"
+      },
+      "training/duration_pool.npy": {
+        "url": "https://github.com/4LAU/MIME-mouse/releases/latest/download/duration_pool.npy",
+        "sha256": "951a32233d97cdebbe4e99194a4dbff1f83f8f2141f8a4cfa352a959e8349a76"
+      }
+    }
+  },
+  "human-input": {
+    "url": "https://github.com/Purgso/human-input",
+    "commit": "a55e8676dae4926123bf7b451940422c79a6128c"
+  }
+}

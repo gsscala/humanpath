@@ -1,0 +1,52 @@
+[project]
+name = "humanpath"
+version = "0.1.0"
+description = "Human-like mouse trajectories from real recorded movements, in pure Python"
+readme = "README.md"
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE", "NOTICE"]
+keywords = ["mouse", "cursor", "trajectory", "human-like", "automation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.6"]
+
+[[project.authors]]
+name = "gsscala"
+
+[project.urls]
+Homepage = "https://humanpath.gsscala.com"
+Repository = "https://github.com/gsscala/humanpath"
+Issues = "https://github.com/gsscala/humanpath/issues"
+Changelog = "https://github.com/gsscala/humanpath/blob/main/CHANGELOG.md"
+
+[build-system]
+requires = ["uv_build>=0.12.10,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest>=7.4,<9", "ruff>=0.16.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.uv.build-backend]
+source-include = ["tests/**"]

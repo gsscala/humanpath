@@ -1,0 +1,10 @@
+# Dependencies of the compared generators. CPU-only torch is enough for MIME-mouse:
+#   --extra-index-url https://download.pytorch.org/whl/cpu
+numba
+numpy
+onnxruntime
+pandas
+pytweening
+scikit-learn
+scipy
+torch
