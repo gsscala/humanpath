@@ -45,7 +45,7 @@ for time, step in scroll(12):  # Negative numbers scroll up.
 ```
 
 humanpath only computes when and where. To move a real pointer, use
-[human-input](https://github.com/gsscala/human-input), which is built on it, or pass the
+[humanhands](https://github.com/gsscala/humanhands), which is built on it, or pass the
 results to any automation library.
 
 ## Comparison with other generators
