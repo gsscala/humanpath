@@ -1,0 +1,169 @@
+"""Draw the still figures with the output of the Python package.
+
+python site/dev/make_figures.py
+"""
+
+import random
+import sys
+from cmath import rect
+from math import atan2, hypot, log2
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SITE.parent / "src"))
+
+from humanpath import generate
+from humanpath.library import load_library
+
+INK, PINK, GREEN, FAINT = "#2b1230", "#c0005c", "#c3deb4", "#b9adbd"
+
+
+def line(points, color, width=1.5, opacity=1.0):
+    data = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
+    return (
+        f'<polyline points="{data}" fill="none" stroke="{color}" stroke-width="{width}" '
+        f'stroke-linejoin="round" stroke-linecap="round" opacity="{opacity}"/>'
+    )
+
+
+def dots(points, color, radius=2.2):
+    data = "".join(f"M{x:.1f} {y:.1f}h0" for x, y in points)
+    return (
+        f'<path d="{data}" stroke="{color}" stroke-width="{2 * radius}" '
+        f'stroke-linecap="round"/>'
+    )
+
+
+def circle(center, diameter):
+    x, y = center
+    return f'<circle cx="{x}" cy="{y}" r="{diameter / 2}" fill="{GREEN}"/>'
+
+
+def spot(point, color=INK):
+    return f'<circle cx="{point[0]:.1f}" cy="{point[1]:.1f}" r="5" fill="{color}"/>'
+
+
+def trail(path, color=PINK, radius=2.2):
+    points = list(zip(path.xs, path.ys))
+    return line(points, color, 1.2) + dots(points, color, radius)
+
+
+def speed(path, origin, scale, color=PINK):
+    """Speed over time as an area; ``scale`` is pixels per second and per (px/s)."""
+    x0, y0 = origin
+    speeds = path.speeds()
+    speeds[0] = speeds[-1] = 0.0
+    points = [
+        (x0 + t * scale[0], y0 - v * scale[1]) for t, v in zip(path.times, speeds)
+    ]
+    area = "L".join(f"{x:.1f} {y:.1f}" for x, y in points)
+    return f'<path d="M{area}Z" fill="{color}" opacity=".16"/>' + line(
+        points, color, 1.8
+    )
+
+
+def baseline(x0, x1, y):
+    return f'<path d="M{x0} {y}H{x1}" stroke="{INK}" stroke-width="1"/>'
+
+
+def save(name, width, height, *parts):
+    (SITE / "assets" / f"{name}.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+        f'width="{width}" height="{height}">' + "".join(parts) + "</svg>\n"
+    )
+
+
+def size_figure(seed):
+    parts = []
+    for row, size in enumerate((110, 14)):
+        y = 65 + row * 130
+        start, end = (20, y + 20), (370, y - 5)
+        path = generate(start, end, size, rng=random.Random(seed))
+        parts += [circle(end, size), trail(path), spot(start)]
+        parts += [baseline(450, 640, y + 40), speed(path, (450, y + 40), (150, 0.021))]
+    save("size", 640, 260, *parts)
+
+
+def series_figure(seed):
+    start, ends = (24, 210), [(170, 50), (330, 190), (480, 60), (606, 170)]
+    path = generate(start, ends, 52, rng=random.Random(seed))
+    save(
+        "series", 640, 240, *(circle(end, 52) for end in ends), trail(path), spot(start)
+    )
+
+
+def tempo_figure(seed):
+    """The same six movements by a quick and a slow person, one after the other."""
+    parts = []
+    for row, tempo in enumerate((-1.5, 1.5)):
+        y, clock, rng = 90 + row * 110, 0.0, random.Random(seed)
+        parts.append(baseline(0, 640, y))
+        for _ in range(6):
+            path = generate((0, 0), (420, 80), 40, tempo=tempo, rng=rng)
+            parts.append(speed(path, (clock * 92, y), (92, 0.0155)))
+            clock += path.duration + 0.12
+        print(f"tempo {tempo}: {clock:.2f} s")
+    save("tempo", 640, 210, *parts)
+
+
+def method_figures(seed):
+    """One recording: as it is, fitted to a new target, and varied."""
+    library = load_library()
+    start, end, size = (24, 200), (340, 62), 44
+    dx, dy = end[0] - start[0], end[1] - start[1]
+    difficulty = log2(1 + hypot(dx, dy) / size)
+    chosen, others = None, []
+
+    class Spy(random.Random):
+        """Learn which recording was matched."""
+
+        def choices(self, population, **kwargs):
+            nonlocal chosen, others
+            picked = super().choices(population, **kwargs)
+            chosen, others = picked[0], super().choices(population, k=24, **kwargs)
+            return picked
+
+    generate(start, end, size, rng=Spy(seed))
+
+    def drawn(index, origin, turn):
+        recording = library._recording(index)
+        for a, b in zip(recording.along, recording.lateral):
+            point = complex(a, b) * turn
+            yield origin[0] + point.real, origin[1] + point.imag
+
+    # The recordings as they were made, but all from one point and equally long.
+    middle = (110, 172)
+    fan = {
+        i: list(drawn(i, middle, rect(158, library.angle[i])))
+        for i in [*others, chosen]
+    }
+    parts = [line(fan[i], FAINT, 1.5) for i in others]
+    save("method-pick", 380, 250, *parts, line(fan[chosen], INK, 2.5), spot(middle))
+
+    fitted = list(drawn(chosen, start, complex(dx, dy)))
+    save(
+        "method-fit",
+        380,
+        250,
+        circle(end, size),
+        line(fitted, INK, 1.2),
+        dots(fitted, INK),
+        spot(start),
+    )
+
+    varied = []
+    for number in range(14):
+        rng = random.Random(number)
+        rng.choices = lambda *_, rng=rng, **__: (rng.random(), [chosen])[1]
+        path = generate(start, end, size, rng=rng)
+        varied.append(line(zip(path.xs, path.ys), PINK, 1.3, 0.75))
+    save("method-vary", 380, 250, circle(end, size), *varied, spot(start))
+    print("angle between recording and request:", library.angle[chosen] - atan2(dy, dx))
+    print("difficulty:", library.difficulty[chosen], difficulty)
+
+
+if __name__ == "__main__":
+    size_figure(4)
+    series_figure(3)
+    tempo_figure(5)
+    method_figures(11)

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>humanpath: human-like mouse paths for Python</title>
+<meta name="description" content="A pure Python package that generates human-like mouse trajectories from 3,000 real recorded movements. Try it in your browser and compare it with your own hand.">
+<link rel="canonical" href="https://humanpath.gsscala.com/">
+<meta name="author" content="gsscala">
+<meta name="theme-color" content="#c3deb4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="humanpath">
+<meta property="og:title" content="Human-like mouse paths, made from real ones">
+<meta property="og:description" content="A pure Python package that generates mouse trajectories from 3,000 real recorded movements.">
+<meta property="og:url" content="https://humanpath.gsscala.com/">
+<meta property="og:image" content="https://humanpath.gsscala.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The headline &quot;Human-like mouse paths, made from real ones&quot; beside a dotted mouse path visiting white circles.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/recursive-casual.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/recursive-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<a class="skip" href="#usage">Skip the demo</a>
+
+<div class="hero" id="demo">
+  <canvas class="hero-canvas" aria-hidden="true"></canvas>
+  <header class="top">
+    <a class="name" href="./">humanpath</a>
+    <nav aria-label="Main">
+      <a href="#usage">Usage</a>
+      <a href="#method">How it works</a>
+      <a href="#comparison">Comparison</a>
+      <a href="https://github.com/gsscala/humanpath">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="intro">
+    <h1>Human-like mouse paths, made from real ones</h1>
+    <p>humanpath is a pure Python package. Give it a start and a target, and it returns the points a hand could have moved through.</p>
+    <div class="install">
+      <code>pip install humanpath</code>
+      <button type="button" class="copy" hidden>Copy</button>
+    </div>
+  </div>
+
+  <div class="targets" role="group" aria-label="Circles to click" hidden>
+    <button type="button" class="target t1" aria-label="Large circle, top"></button>
+    <button type="button" class="target t2" aria-label="Small circle, right"></button>
+    <button type="button" class="target t3" aria-label="Medium circle, middle"></button>
+    <button type="button" class="target t4" aria-label="Smallest circle, bottom left"></button>
+    <button type="button" class="target t5" aria-label="Large circle, bottom right"></button>
+  </div>
+
+  <noscript>
+    <figure class="still">
+      <img src="assets/still.svg" width="520" height="380" alt="Two dotted paths from the same start to the same small circle. Both curve and slow down near the end.">
+      <figcaption>A real person's movement in dark ink and humanpath's for the same task in pink. With JavaScript on, you can compare your own.</figcaption>
+    </figure>
+  </noscript>
+
+  <div class="readout" hidden>
+    <div class="readout-text">
+      <p class="prompt"><span class="with-mouse">Click a circle to race humanpath. You are the <b class="ink">dark</b> path, humanpath is the <b class="pink">pink</b> one.</span><span class="with-touch">Tap a circle and humanpath moves there. With a mouse, you could compare your own path.</span></p>
+      <p class="result" role="status"></p>
+    </div>
+    <figure class="speed">
+      <figcaption>Speed over time</figcaption>
+      <canvas class="speed-canvas" aria-hidden="true"></canvas>
+    </figure>
+    <div class="more">
+      <button type="button" class="button again" disabled>Draw 20 more</button>
+      <p>Nothing you do here leaves your browser.</p>
+    </div>
+  </div>
+</div>
+
+<main>
+<section id="usage" class="usage">
+  <h2>Usage</h2>
+  <div class="row">
+    <div class="text">
+      <pre><code>from humanpath import generate
+
+path = generate((100, 100), (800, 450), size=40)
+for x, y, seconds in path.points():
+    ...</code></pre>
+    </div>
+    <div class="text">
+      <p>You get 125 points per second, like a standard USB mouse. One movement takes about a millisecond to compute, and the package has no dependencies.</p>
+      <p>humanpath only computes paths. To move a real pointer, use <a class="whole" href="https://github.com/gsscala/human-input">human-input</a>, which is built on it, or pass the points to any automation library.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="text">
+      <h3>Target size</h3>
+      <p>People slow down and correct more for small targets, so <code>size</code> matters. It is a diameter, or <code>(width, height)</code>. The path lands somewhere inside the target rather than exactly on its center.</p>
+    </div>
+    <img src="assets/size.svg" width="640" height="260" loading="lazy" alt="Two generated paths with their speed over time. The path to a large circle is over quickly. The path to a tiny circle is slower, with a long tail of small corrections.">
+  </div>
+
+  <div class="row">
+    <div class="text">
+      <h3>Several targets</h3>
+      <p>Pass a list to visit targets in one continuous motion. At least one point falls inside each of them.</p>
+      <pre><code>path = generate(
+    (0, 0),
+    [(300, 200), (600, 300), (800, 450)],
+    size=(80, 40),
+)</code></pre>
+    </div>
+    <img src="assets/series.svg" width="640" height="240" loading="lazy" alt="One generated path that passes through four circles in a zigzag. The dots crowd together inside each circle, where the pointer slows down.">
+  </div>
+
+  <div class="row">
+    <div class="text">
+      <h3>A consistent person</h3>
+      <p>Some people are always quicker than others. Keep one <code>tempo</code> for a whole session. It is measured in standard deviations between people, and positive values are slower.</p>
+      <pre><code>rng = random.Random(42)  # repeatable
+tempo = rng.gauss(0, 1)
+path = generate((100, 100), (800, 450), 40,
+                tempo=tempo, rng=rng)</code></pre>
+    </div>
+    <figure>
+      <img src="assets/tempo.svg" width="640" height="210" loading="lazy" alt="Speed over time for the same six movements in a row, once by a quick person and once by a slow one. The slow person needs longer for each.">
+      <figcaption>Speed during six movements in a row, with a tempo of −1.5 above and 1.5 below.</figcaption>
+    </figure>
+  </div>
+
+  <p class="measure">Three more settings: <code>speed</code> divides all durations, <code>variability</code> scales how far paths stray from the recordings, and <code>duration_limits</code> bounds each movement. The <a href="https://github.com/gsscala/humanpath#parameters">README</a> lists every parameter and shows how to plot a path.</p>
+</section>
+
+<section id="method" class="method">
+  <h2>How it works</h2>
+  <ol>
+    <li>
+      <img src="assets/method-pick.svg" width="380" height="250" loading="lazy" alt="Recorded movements fanning out from one point in similar directions. One is highlighted.">
+      <h3>1. Pick a recording</h3>
+      <p>The package contains 3,000 movements that 131 people made in a point-and-click task. It picks one with similar difficulty according to <a href="https://en.wikipedia.org/wiki/Fitts%27s_law">Fitts's law</a>, a similar direction, and a person of similar tempo.</p>
+    </li>
+    <li>
+      <img src="assets/method-fit.svg" width="380" height="250" loading="lazy" alt="The highlighted recording, turned so that it ends in a circle.">
+      <h3>2. Fit it to your target</h3>
+      <p>The recording is turned and scaled to the new endpoints. Hesitation, overshoot and corrections all come from the person who made it.</p>
+    </li>
+    <li>
+      <img src="assets/method-vary.svg" width="380" height="250" loading="lazy" alt="Fourteen slightly different versions of the same movement, ending at different spots in the circle.">
+      <h3>3. Vary it</h3>
+      <p>Duration, timing, curvature and landing point change each time, so paths do not repeat. These are 14 versions of the same recording.</p>
+    </li>
+  </ol>
+  <p class="measure">For targets harder than any in the data, Fitts's law extends the duration and the corrections shrink with the target.</p>
+</section>
+
+<section id="comparison" class="comparison">
+  <h2>Comparison</h2>
+  <div class="row">
+    <p>We trained a classifier to tell generated movements from real ones and tested it on people it had not seen. The score is ROC AUC, so lower is better: at 0.50 the classifier is guessing, and at 1.00 it is always right.</p>
+    <p>humanpath has the lowest score of the generators we tested, but it can still be told apart from a real person. On web browsing it scores 0.81, and another real person scores 0.60.</p>
+  </div>
+
+  <div class="picker" hidden>
+    <p>The drawings show one movement as each generator made it, with its speed over the first 2.5 seconds. <span class="which" role="status"></span></p>
+    <div class="steps">
+      <button type="button" class="button previous" aria-label="Previous movement">Previous</button>
+      <button type="button" class="button next" aria-label="Next movement">Next</button>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th scope="col"><span class="generator"><span>Generator and approach</span><span class="drawn">Path</span><span class="drawn">Speed over time</span></span></th>
+        <th scope="col">Web browsing</th>
+        <th scope="col">Pointing task</th>
+        <th scope="col">Time per movement</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="person extra" data-path="real" hidden><th scope="row">The real movement</th><td></td><td></td><td></td></tr>
+      <tr class="person" data-path="human"><th scope="row">Another real person</th><td>0.60</td><td>0.53</td><td></td></tr>
+      <tr class="ours" data-path="humanpath"><th scope="row">humanpath <small>Recorded movements</small></th><td>0.81</td><td>0.58</td><td>1 ms</td></tr>
+      <tr data-path="mime"><th scope="row"><a href="https://github.com/4LAU/MIME-mouse">MIME-mouse</a> <small>Neural network</small></th><td>0.86</td><td>0.89</td><td>0.7 s</td></tr>
+      <tr data-path="mousecrack"><th scope="row"><a href="https://github.com/puffinsoft/mousecrack">mousecrack</a> <small>Neural network</small></th><td>0.93</td><td>0.94</td><td>0.5 s</td></tr>
+      <tr data-path="cursory-125hz"><th scope="row"><a href="https://github.com/Vinyzu/cursory">cursory</a> at 125 Hz <small>Recorded movements</small></th><td>0.94</td><td>0.90</td><td>2 ms</td></tr>
+      <tr data-path="cursory"><th scope="row">cursory at 60 Hz, its default <small>Recorded movements</small></th><td>0.94</td><td>0.91</td><td>2 ms</td></tr>
+      <tr data-path="abcurves"><th scope="row"><a href="https://github.com/optima-manent/ABCurves">ABCurves</a> <small>Neural network</small></th><td>0.99</td><td>0.99</td><td>60 ms</td></tr>
+      <tr data-path="human-input-0.1.0"><th scope="row"><a href="https://github.com/Purgso/human-input">human-input</a> 0.1.0 <small>Splines</small></th><td>1.00</td><td>1.00</td><td>1 ms</td></tr>
+      <tr data-path="humancursor"><th scope="row"><a href="https://github.com/riflosnake/HumanCursor">HumanCursor</a> <small>Bézier curves</small></th><td>1.00</td><td>1.00</td><td>5 ms</td></tr>
+      <tr data-path="ghost-cursor"><th scope="row"><a href="https://github.com/Xetera/ghost-cursor">ghost-cursor</a> <small>Bézier curves</small></th><td>1.00</td><td>1.00</td><td>not measured</td></tr>
+      <tr data-path="pyclick"><th scope="row"><a href="https://github.com/patrikoss/pyclick">pyclick</a> <small>Bézier curves</small></th><td>1.00</td><td>1.00</td><td>6 ms</td></tr>
+      <tr data-path="windmouse"><th scope="row"><a href="https://github.com/AsfhtgkDavid/windmouse">WindMouse</a> <small>Simulated wind and gravity</small></th><td>1.00</td><td>1.00</td><td>1 ms</td></tr>
+      <tr data-path="humanmovemouse"><th scope="row"><a href="https://github.com/TomokotoKiyoshi/HumanMoveMouse">HumanMoveMouse</a> <small>Statistical mixture model</small></th><td>1.00</td><td>1.00</td><td>4 ms</td></tr>
+      <tr data-path="nothingtoseehere"><th scope="row"><a href="https://github.com/Super-44/nothingtoseehere">nothingtoseehere</a> <small>Minimum jerk</small></th><td>1.00</td><td>1.00</td><td>5 ms</td></tr>
+      <tr data-path="bumblebee"><th scope="row"><a href="https://github.com/arpan404/bumblebee">bumblebee</a> <small>Curves with jitter</small></th><td>1.00</td><td>1.00</td><td>2 ms</td></tr>
+    </tbody>
+  </table>
+  <p class="note measure">Each generator imitated the same 1,000 movements per dataset, at the versions pinned in <a href="https://github.com/gsscala/humanpath/blob/main/benchmark/rivals.json">rivals.json</a> and with default settings unless noted. Times are rough. They were measured on two CPU threads while other runs were going. <span class="drawn-note" hidden>The drawings are the first 12 web browsing movements of the benchmark, turned to run from left to right. Each speed curve is scaled to its own peak.</span></p>
+
+  <h3>What to keep in mind</h3>
+  <ul class="caveats">
+    <li>The web browsing column is the neutral test. It uses <a href="https://zenodo.org/records/15236546">AdSERP</a>, which humanpath has never seen. That dataset doesn't record target sizes, so we assumed 40 pixels.</li>
+    <li>The pointing column favors humanpath. The people tested are not in its library, but they did the same task as the people who are.</li>
+    <li>The lead over MIME-mouse on web browsing is small: 0.05, with a 95% interval of 0.02 to 0.08.</li>
+    <li>humanpath is still easier to spot than another person (0.81 against 0.60). A detector that sees many movements would do better than one that sees a single movement.</li>
+    <li>We didn't test commercial bot detection, which also looks at far more than the mouse.</li>
+    <li>ABCurves is made for games, so we had to guess its pixel scale.</li>
+  </ul>
+  <p class="measure">You can <a href="https://github.com/gsscala/humanpath/tree/main/benchmark">rerun all of this or add a generator</a>.</p>
+</section>
+
+<section id="limits" class="ending">
+  <div>
+    <h2>Limits</h2>
+    <p>The recordings were made in browsers at 60 Hz. Paths have 125 points per second, but nothing finer than the recordings is modeled.</p>
+    <p>The recordings cover targets between 3 and 19 target widths away. Anything outside that range is extrapolated.</p>
+    <p>Dragging, scrolling and idle movement are not covered.</p>
+  </div>
+  <div>
+    <h2>License and data</h2>
+    <p>The code is under the <a href="https://github.com/gsscala/humanpath/blob/main/LICENSE">MIT license</a>.</p>
+    <p>The recorded movements are adapted from Freihaut and Göritz, <a href="https://zenodo.org/records/6559329">Longitudinal Study about the relationship between computer mouse usage and emotional states</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p>The real people's web browsing movements in the comparison are adapted from <a href="https://zenodo.org/records/15236546">AdSERP</a>, also under CC BY 4.0.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>humanpath is made by <a href="https://github.com/gsscala">gsscala</a>.</p>
+  <p><a href="https://github.com/gsscala/humanpath">Source</a> <a href="https://github.com/gsscala/humanpath/issues">Issues</a> <a href="assets/fonts/OFL.txt">Font license</a></p>
+</footer>
+</body>
+</html>

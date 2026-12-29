@@ -7,3 +7,4 @@ dist/
 
 # Downloads and results of the benchmark.
 benchmark/work/
+site/dev/fixture.json

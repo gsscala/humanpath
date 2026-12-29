@@ -32,3 +32,14 @@ jobs:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv run --locked --extra plot --python ${{ matrix.python }} pytest
+
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Check that the demo has the same recordings and gives the same results
+        run: |
+          cmp src/humanpath/data/movements.bin site/assets/movements.bin
+          uv run --locked site/dev/make_fixture.py
+          node site/dev/port.mjs
