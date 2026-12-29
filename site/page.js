@@ -1,8 +1,7 @@
 import { REPORT_RATE, decodeLibrary, generate } from "./humanpath.js";
 
-const INK = "#2b1230";
-const PINK = "#b80058";
 const $ = (selector) => document.querySelector(selector);
+const root = document.documentElement;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 // Paths are { xs, ys, times } everywhere, as in the Python package.
@@ -36,6 +35,13 @@ function speedsOf({ xs, ys }) {
   return smooth.map((step) => step * REPORT_RATE);
 }
 
+/** The colors of the current theme, for the canvases. */
+function readPalette() {
+  const style = getComputedStyle(root);
+  const read = (name) => style.getPropertyValue(name).trim();
+  return { ink: read("--ink"), pink: read("--pink"), halo: read("--halo") };
+}
+
 function setUpDemo() {
   const hero = $("#demo");
   const field = $(".hero-canvas");
@@ -46,6 +52,7 @@ function setUpDemo() {
   $(".targets").hidden = false;
   $(".readout").hidden = false;
 
+  let palette = readPalette();
   let library = null;
   let ready = null; // What to do once the recordings are here.
   let shown = []; // { path, speeds, color, faint, begin }, begin in seconds.
@@ -91,8 +98,8 @@ function setUpDemo() {
       context.lineTo(px, py);
     context.closePath();
     context.lineWidth = 2.5;
-    context.strokeStyle = "#fff";
-    context.fillStyle = PINK;
+    context.strokeStyle = palette.halo;
+    context.fillStyle = palette.pink;
     context.stroke();
     context.fill();
     context.restore();
@@ -104,7 +111,7 @@ function setUpDemo() {
       const elapsed = now - begin;
       if (elapsed <= 0) continue;
       const count = path.times.findLastIndex((time) => time <= elapsed) + 1;
-      context.strokeStyle = context.fillStyle = color;
+      context.strokeStyle = context.fillStyle = palette[color];
       context.globalAlpha = faint ? 0.55 : 1;
       context.lineWidth = 1.2;
       context.beginPath();
@@ -122,7 +129,7 @@ function setUpDemo() {
 
     // What the visitor is doing right now.
     const recent = performance.now() - 600;
-    context.fillStyle = INK;
+    context.fillStyle = palette.ink;
     for (const { x, y, time } of trail) {
       if (time < recent) continue;
       context.globalAlpha = (0.5 * (time - recent)) / 600;
@@ -132,7 +139,7 @@ function setUpDemo() {
     }
     context.globalAlpha = 1;
 
-    const moving = shown.findLast(({ color, faint, begin }) => color === PINK && !faint && now >= begin);
+    const moving = shown.findLast(({ color, faint, begin }) => color === "pink" && !faint && now >= begin);
     if (moving) drawPointer(context, ...sampleAt(moving.path, now - moving.begin));
   }
 
@@ -144,7 +151,7 @@ function setUpDemo() {
     const sx = (width - 2) / end;
     const sy = (bottom - 4) / top;
 
-    context.fillStyle = context.strokeStyle = INK;
+    context.fillStyle = context.strokeStyle = palette.ink;
     context.lineWidth = 1;
     context.beginPath();
     context.moveTo(0, bottom + 0.5);
@@ -165,7 +172,7 @@ function setUpDemo() {
       if (count < 2) continue;
       context.beginPath();
       for (let i = 0; i < count; i++) context.lineTo((begin + path.times[i]) * sx, bottom - speeds[i] * sy);
-      context.strokeStyle = context.fillStyle = color;
+      context.strokeStyle = context.fillStyle = palette[color];
       context.globalAlpha = faint ? 0.4 : 1;
       context.lineWidth = faint ? 1 : 2;
       context.stroke();
@@ -190,6 +197,10 @@ function setUpDemo() {
   function request() {
     frame ||= requestAnimationFrame(draw);
   }
+  root.addEventListener("themechange", () => {
+    palette = readPalette();
+    request();
+  });
   function show(items, startNow = true) {
     shown = items.map((item) => ({ begin: 0, ...item, speeds: speedsOf(item.path) }));
     if (startNow) clockStart = performance.now();
@@ -204,8 +215,8 @@ function setUpDemo() {
     for (const number of [2, 0, 1, 4]) {
       const { center, size } = centerOf(circles[number]);
       const path = generate(library, position, center, size);
-      items.push({ path, color: PINK, begin });
-      last = { start: position, target: { center, size }, items: [{ path, color: PINK }] };
+      items.push({ path, color: "pink", begin });
+      last = { start: position, target: { center, size }, items: [{ path, color: "pink" }] };
       begin += path.times.at(-1) + 0.12;
       position = [path.xs.at(-1), path.ys.at(-1)];
     }
@@ -255,9 +266,9 @@ function setUpDemo() {
 
     const run = () => {
       const path = generate(library, start, target.center, target.size);
-      const items = [{ path, color: PINK }];
+      const items = [{ path, color: "pink" }];
       const seconds = (p) => `${p.times.at(-1).toFixed(2)} s`;
-      if (own) items.unshift({ path: resample(own), color: INK });
+      if (own) items.unshift({ path: resample(own), color: "ink" });
       result.textContent = own
         ? `You took ${seconds(own)}, humanpath ${seconds(path)}.`
         : `humanpath took ${seconds(path)}.`;
@@ -277,7 +288,7 @@ function setUpDemo() {
     const { start, target, items } = last;
     const extra = Array.from({ length: 20 }, () => ({
       path: generate(library, start, target.center, target.size),
-      color: PINK,
+      color: "pink",
       faint: true,
     }));
     const times = extra.map(({ path }) => path.times.at(-1));
@@ -378,7 +389,7 @@ function setUpComparison() {
   const extent = ({ ys }) => [Math.min(-RADIUS, ...ys), Math.max(RADIUS, ...ys)];
 
   function drawRow(row, path, distance, scale) {
-    const color = row.classList.contains("ours") ? PINK : INK;
+    const color = row.classList.contains("ours") ? "var(--pink)" : "var(--ink)";
     const left = 4;
     const [top, bottom] = extent(path);
     const middle = 36 - (scale * (top + bottom)) / 2;
@@ -391,16 +402,15 @@ function setUpComparison() {
       (speed, i) => `${((path.times[i] / SECONDS) * 240).toFixed(1)} ${(52 - (46 * speed) / peak).toFixed(1)}`,
     );
     const [drawing, chart] = row.querySelectorAll("svg");
-    const disc = row.classList.contains("ours") ? "#fff" : "#c3deb4";
     drawing.innerHTML =
-      `<circle cx="${left + distance * scale}" cy="${middle}" r="${RADIUS * scale}" fill="${disc}"/>` +
-      `<g fill="none" stroke="${color}" stroke-linecap="round" stroke-linejoin="round">` +
+      `<circle cx="${left + distance * scale}" cy="${middle}" r="${RADIUS * scale}" style="fill:var(--disc)"/>` +
+      `<g fill="none" style="stroke:${color}" stroke-linecap="round" stroke-linejoin="round">` +
       `<path d="M${line.join("L")}" stroke-width="1"/>` +
       `<path d="${line.map((point) => `M${point}h0`).join("")}" stroke-width="3"/></g>`;
     chart.innerHTML =
-      `<path d="M${curve.join("L")}L${curve.at(-1).split(" ")[0]} 52L0 52Z" fill="${color}" opacity=".14"/>` +
-      `<path d="M${curve.join("L")}" fill="none" stroke="${color}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>` +
-      `<path d="M0 52H240" stroke="${INK}" stroke-width="1" opacity=".35" vector-effect="non-scaling-stroke"/>`;
+      `<path d="M${curve.join("L")}L${curve.at(-1).split(" ")[0]} 52L0 52Z" style="fill:${color}" opacity=".14"/>` +
+      `<path d="M${curve.join("L")}" fill="none" style="stroke:${color}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>` +
+      `<path d="M0 52H240" style="stroke:var(--ink)" stroke-width="1" opacity=".35" vector-effect="non-scaling-stroke"/>`;
   }
 
   function draw() {

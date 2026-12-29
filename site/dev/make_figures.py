@@ -15,13 +15,15 @@ sys.path.insert(0, str(SITE.parent / "src"))
 from humanpath import generate
 from humanpath.library import load_library
 
-INK, PINK, GREEN, FAINT = "#2b1230", "#c0005c", "#c3deb4", "#b9adbd"
+# The page sets these for its theme. The colors after the comma are for other viewers.
+INK, PINK = "var(--ink,#2b1230)", "var(--pink,#b80058)"
+GREEN, FAINT = "var(--disc,#c3deb4)", "var(--faint,#b9adbd)"
 
 
 def line(points, color, width=1.5, opacity=1.0):
     data = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
     return (
-        f'<polyline points="{data}" fill="none" stroke="{color}" stroke-width="{width}" '
+        f'<polyline points="{data}" fill="none" style="stroke:{color}" stroke-width="{width}" '
         f'stroke-linejoin="round" stroke-linecap="round" opacity="{opacity}"/>'
     )
 
@@ -29,18 +31,20 @@ def line(points, color, width=1.5, opacity=1.0):
 def dots(points, color, radius=2.2):
     data = "".join(f"M{x:.1f} {y:.1f}h0" for x, y in points)
     return (
-        f'<path d="{data}" stroke="{color}" stroke-width="{2 * radius}" '
+        f'<path d="{data}" style="stroke:{color}" stroke-width="{2 * radius}" '
         f'stroke-linecap="round"/>'
     )
 
 
 def circle(center, diameter):
     x, y = center
-    return f'<circle cx="{x}" cy="{y}" r="{diameter / 2}" fill="{GREEN}"/>'
+    return f'<circle cx="{x}" cy="{y}" r="{diameter / 2}" style="fill:{GREEN}"/>'
 
 
 def spot(point, color=INK):
-    return f'<circle cx="{point[0]:.1f}" cy="{point[1]:.1f}" r="5" fill="{color}"/>'
+    return (
+        f'<circle cx="{point[0]:.1f}" cy="{point[1]:.1f}" r="5" style="fill:{color}"/>'
+    )
 
 
 def trail(path, color=PINK, radius=2.2):
@@ -57,18 +61,18 @@ def speed(path, origin, scale, color=PINK):
         (x0 + t * scale[0], y0 - v * scale[1]) for t, v in zip(path.times, speeds)
     ]
     area = "L".join(f"{x:.1f} {y:.1f}" for x, y in points)
-    return f'<path d="M{area}Z" fill="{color}" opacity=".16"/>' + line(
+    return f'<path d="M{area}Z" style="fill:{color}" opacity=".16"/>' + line(
         points, color, 1.8
     )
 
 
 def baseline(x0, x1, y):
-    return f'<path d="M{x0} {y}H{x1}" stroke="{INK}" stroke-width="1"/>'
+    return f'<path d="M{x0} {y}H{x1}" style="stroke:{INK}" stroke-width="1"/>'
 
 
 def save(name, width, height, *parts):
     (SITE / "assets" / f"{name}.svg").write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+        f'<svg id="drawing" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
         f'width="{width}" height="{height}">' + "".join(parts) + "</svg>\n"
     )
 

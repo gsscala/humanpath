@@ -7,7 +7,7 @@
 <meta name="description" content="A pure Python package that generates human-like mouse trajectories from 3,000 real recorded movements. Try it in your browser and compare it with your own hand.">
 <link rel="canonical" href="https://humanpath.gsscala.com/">
 <meta name="author" content="gsscala">
-<meta name="theme-color" content="#c3deb4">
+<meta name="theme-color" content="#173322">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="humanpath">
 <meta property="og:title" content="Human-like mouse paths, made from real ones">
@@ -24,6 +24,7 @@
 <link rel="preload" href="assets/fonts/recursive-casual.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/recursive-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
 <script type="module" src="page.js"></script>
 </head>
 <body>
@@ -38,6 +39,7 @@
       <a href="#method">How it works</a>
       <a href="#comparison">Comparison</a>
       <a href="https://github.com/gsscala/humanpath">GitHub</a>
+      <button type="button" class="theme" hidden>Light theme</button>
     </nav>
   </header>
 
@@ -60,7 +62,7 @@
 
   <noscript>
     <figure class="still">
-      <img src="assets/still.svg" width="520" height="380" alt="Two dotted paths from the same start to the same small circle. Both curve and slow down near the end.">
+      <svg class="drawing" viewBox="0 0 520 380" role="img" aria-label="Two dotted paths from the same start to the same small circle. Both curve and slow down near the end."><use href="assets/still.svg#drawing"/></svg>
       <figcaption>A real person's movement in dark ink and humanpath's for the same task in pink. With JavaScript on, you can compare your own.</figcaption>
     </figure>
   </noscript>
@@ -103,7 +105,7 @@ for x, y, seconds in path.points():
       <h3>Target size</h3>
       <p>People slow down and correct more for small targets, so <code>size</code> matters. It is a diameter, or <code>(width, height)</code>. The path lands somewhere inside the target rather than exactly on its center.</p>
     </div>
-    <img src="assets/size.svg" width="640" height="260" loading="lazy" alt="Two generated paths with their speed over time. The path to a large circle is over quickly. The path to a tiny circle is slower, with a long tail of small corrections.">
+    <svg class="drawing" viewBox="0 0 640 260" role="img" aria-label="Two generated paths with their speed over time. The path to a large circle is over quickly. The path to a tiny circle is slower, with a long tail of small corrections."><use href="assets/size.svg#drawing"/></svg>
   </div>
 
   <div class="row">
@@ -116,7 +118,7 @@ for x, y, seconds in path.points():
     size=(80, 40),
 )</code></pre>
     </div>
-    <img src="assets/series.svg" width="640" height="240" loading="lazy" alt="One generated path that passes through four circles in a zigzag. The dots crowd together inside each circle, where the pointer slows down.">
+    <svg class="drawing" viewBox="0 0 640 240" role="img" aria-label="One generated path that passes through four circles in a zigzag. The dots crowd together inside each circle, where the pointer slows down."><use href="assets/series.svg#drawing"/></svg>
   </div>
 
   <div class="row">
@@ -129,7 +131,7 @@ path = generate((100, 100), (800, 450), 40,
                 tempo=tempo, rng=rng)</code></pre>
     </div>
     <figure>
-      <img src="assets/tempo.svg" width="640" height="210" loading="lazy" alt="Speed over time for the same six movements in a row, once by a quick person and once by a slow one. The slow person needs longer for each.">
+      <svg class="drawing" viewBox="0 0 640 210" role="img" aria-label="Speed over time for the same six movements in a row, once by a quick person and once by a slow one. The slow person needs longer for each."><use href="assets/tempo.svg#drawing"/></svg>
       <figcaption>Speed during six movements in a row, with a tempo of −1.5 above and 1.5 below.</figcaption>
     </figure>
   </div>
@@ -141,17 +143,17 @@ path = generate((100, 100), (800, 450), 40,
   <h2>How it works</h2>
   <ol>
     <li>
-      <img src="assets/method-pick.svg" width="380" height="250" loading="lazy" alt="Recorded movements fanning out from one point in similar directions. One is highlighted.">
+      <svg class="drawing" viewBox="0 0 380 250" role="img" aria-label="Recorded movements fanning out from one point in similar directions. One is highlighted."><use href="assets/method-pick.svg#drawing"/></svg>
       <h3>1. Pick a recording</h3>
       <p>The package contains 3,000 movements that 131 people made in a point-and-click task. It picks one with similar difficulty according to <a href="https://en.wikipedia.org/wiki/Fitts%27s_law">Fitts's law</a>, a similar direction, and a person of similar tempo.</p>
     </li>
     <li>
-      <img src="assets/method-fit.svg" width="380" height="250" loading="lazy" alt="The highlighted recording, turned so that it ends in a circle.">
+      <svg class="drawing" viewBox="0 0 380 250" role="img" aria-label="The highlighted recording, turned so that it ends in a circle."><use href="assets/method-fit.svg#drawing"/></svg>
       <h3>2. Fit it to your target</h3>
       <p>The recording is turned and scaled to the new endpoints. Hesitation, overshoot and corrections all come from the person who made it.</p>
     </li>
     <li>
-      <img src="assets/method-vary.svg" width="380" height="250" loading="lazy" alt="Fourteen slightly different versions of the same movement, ending at different spots in the circle.">
+      <svg class="drawing" viewBox="0 0 380 250" role="img" aria-label="Fourteen slightly different versions of the same movement, ending at different spots in the circle."><use href="assets/method-vary.svg#drawing"/></svg>
       <h3>3. Vary it</h3>
       <p>Duration, timing, curvature and landing point change each time, so paths do not repeat. These are 14 versions of the same recording.</p>
     </li>
