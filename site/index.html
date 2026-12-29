@@ -167,7 +167,7 @@ path = generate((100, 100), (800, 450), 40,
   <h2>The most human mouse movement we could find</h2>
   <div class="row">
     <p>We trained a classifier to tell generated movements from real ones and tested it on people it had not seen. It sees only the movement, so the score measures exactly that. The score is ROC AUC, so lower is better: at 0.50 the classifier is guessing, and at 1.00 it is always right.</p>
-    <p>humanpath beats every other tool on both datasets, neural networks included, and takes a millisecond where they need up to 0.7 seconds. In the pointing task it scores 0.58, next to 0.53 for another real person.</p>
+    <p>humanpath beats every other tool on both datasets, neural networks included, and takes a millisecond where they need up to 0.7 seconds. In the pointing task it scores 0.58, next to 0.53 for another real person. It also holds up in practice: AI agents have used <a href="https://humanhands.gsscala.com/">humanhands</a>, which moves the mouse and scrolls with humanpath, to fill in and send forms on three live sites protected by Google's reCAPTCHA. All three were accepted, and none showed a challenge.</p>
   </div>
 
   <div class="picker" hidden>

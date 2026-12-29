@@ -15,6 +15,10 @@ movement.
 [humanhands](https://humanhands.gsscala.com), an MCP server and Python library that moves,
 clicks, scrolls, and types with humanpath and [humankeys](https://humankeys.gsscala.com).
 
+**It gets through reCAPTCHA.** AI agents have used humanhands, which moves the mouse and scrolls with
+humanpath, to fill in and send forms on three live sites protected by Google's reCAPTCHA. All
+three were accepted, and none showed a challenge.
+
 [Website and live demo](https://humanpath.gsscala.com) |
 [Benchmark](https://github.com/gsscala/humanpath/tree/main/benchmark) |
 [Changelog](https://github.com/gsscala/humanpath/blob/main/CHANGELOG.md)
