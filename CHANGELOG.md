@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Updated the README. The code is the same as in 0.2.0.
+
 ## 0.2.0
 
 - `scroll` turns the mouse wheel by a number of notches, and `browse` reads through a page
