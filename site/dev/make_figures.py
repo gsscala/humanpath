@@ -12,8 +12,9 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SITE.parent / "src"))
 
-from humanpath import generate
+from humanpath import generate, scroll
 from humanpath.library import load_library
+from humanpath.scrolling import wheel
 
 # The page sets these for its theme. The colors after the comma are for other viewers.
 INK, PINK = "var(--ink,#2b1230)", "var(--pink,#b80058)"
@@ -166,8 +167,90 @@ def method_figures(seed):
     print("difficulty:", library.difficulty[chosen], difficulty)
 
 
+def stairs(notches, origin, scale, color, added=()):
+    """Every notch as a stroke from where the page was to where it went, over time.
+
+    ``scale`` is pixels per second and per notch.
+    """
+    (x0, y0), position = origin, 0
+    treads, marks, new = [], [], []
+    for number, (time, step) in enumerate(notches):
+        x, y = x0 + time * scale[0], y0 + position * scale[1]
+        if number:
+            treads.append(f"H{x:.1f}")
+        treads.append(f"{'V' if number else f'M{x:.1f} '}{y + step * scale[1]:.1f}")
+        stroke = f"M{x:.1f} {y:.1f}v{step * scale[1]:.1f}"
+        (new if number in added else marks).append(stroke)
+        position += step
+
+    def path(parts, stroke, more):
+        data = "".join(parts)
+        return f'<path d="{data}" fill="none" style="stroke:{stroke}" {more}/>'
+
+    return (
+        path(treads, color, 'opacity=".45"')
+        + path(marks, color, 'stroke-width="3"')
+        + (path(new, PINK, 'stroke-width="3"') if new else "")
+    )
+
+
+def resize_figure(seed):
+    """One recorded scroll, and the same with notches added in the middle."""
+
+    class Recorded(int):
+        """Tells the notches of a recording from added ones."""
+
+    rng = random.Random(seed)
+    recorded = wheel._choose(wheel.shared_shelf(), 9, True, rng)
+    marked = recorded._replace(steps=[Recorded(step) for step in recorded.steps])
+    steps, gaps = wheel._resize(marked, 14, rng)
+    seen, added = set(), set()
+    for number, step in enumerate(steps):
+        if id(step) in seen or not isinstance(step, Recorded):
+            added.add(number)
+        seen.add(id(step))
+
+    def timed(steps, gaps):
+        times = [sum(gaps[:i]) for i in range(len(steps))]
+        return list(zip(times, steps))
+
+    before, after = timed(recorded.steps, recorded.gaps), timed(steps, gaps)
+    scale = (560 / after[-1][0], 13)
+    middle = set(range(3, len(steps) - 3))
+    assert len(added) == 5 and added <= middle and set(steps) == {1}, (
+        "pick another seed"
+    )
+    print(f"resized: {len(added)} notches added, {after[-1][0]:.2f} s")
+    parts = [
+        stairs(before, (6, 8), scale, INK),
+        stairs(after, (6, 172), scale, INK, added),
+    ]
+    save("scroll-resize", 600, 362, *parts)
+
+
+def scroll_still_figure(seed):
+    """Shown when scripts are off: a person, humanpath and a constant delay."""
+    rng = random.Random(seed)
+    one = rng.choice(wheel.shared_shelf()[12, True])
+    real = [(sum(one.gaps[:i]), step) for i, step in enumerate(one.steps)]
+    rows = (
+        (INK, real),
+        (PINK, list(scroll(12, rng=rng))),
+        (INK, [(i / 10, 1) for i in range(12)]),
+    )
+    longest = max(notches[-1][0] for _, notches in rows)
+    parts = [
+        stairs(notches, (4 + row * 220, 8), (190 / longest, 14), color)
+        for row, (color, notches) in enumerate(rows)
+    ]
+    print(f"still: longest {longest:.2f} s")
+    save("scroll-still", 660, 184, *parts)
+
+
 if __name__ == "__main__":
     size_figure(4)
     series_figure(3)
     tempo_figure(5)
     method_figures(11)
+    resize_figure(46)
+    scroll_still_figure(5)

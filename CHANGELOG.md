@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- `scroll` turns the mouse wheel by a number of notches, and `browse` reads through a page
+  with pauses. Both are made from recordings of real people, like the paths.
+- `humanpath.scrolling.choose_person` picks somebody whose habits to keep for a session.
+- A second benchmark compares the scrolling with 35 other tools.
+
 ## 0.1.0
 
 First release.

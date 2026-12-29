@@ -1,6 +1,11 @@
-src/humanpath/data/movements.bin is licensed under CC BY 4.0
+The files in src/humanpath/data are licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), not under the MIT license.
 
-It is a selection of normalized and resampled movements from:
+movements.bin is a selection of normalized and resampled movements from:
 Freihaut and Göritz, "Study-Data: Longitudinal Study about the relationship between
 computer mouse usage and emotional states", https://zenodo.org/records/6559329
+
+scrolling.bin is a selection of mouse wheel timings and directions, rounded to
+milliseconds, from:
+Latifzadeh, Gwizdka, and Leiva, "A Versatile Dataset of Mouse and Eye Movements on
+Search Engine Results Pages" (AdSERP), https://zenodo.org/records/15236546

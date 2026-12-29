@@ -1,9 +1,10 @@
-"""Extract the first movements of the web browsing benchmark for the comparison table.
+"""Extract some movements and scrolls of the benchmarks for the comparison tables.
 
     python site/dev/extract_benchmark.py
 
-Needs benchmark/work/adserp/, see benchmark/README.md. Writes assets/benchmark.json with
-one flat [milliseconds, x, y, ...] list per generator and movement.
+Needs benchmark/work/adserp/ and benchmark/scrolling/work/adserp/, see benchmark/README.md.
+Writes assets/benchmark.json with one flat [milliseconds, x, y, ...] list per generator and
+movement, and assets/scrolling-benchmark.json with [milliseconds, notches, ...] lists.
 """
 
 import json
@@ -31,6 +32,23 @@ NAMES = [
     "bumblebee",
 ]
 
+WHEEL_WORK = SITE.parent / "benchmark" / "scrolling" / "work" / "adserp"
+WHEEL_RANGE = range(8, 21)  # Notches. Long enough to see a rhythm.
+WHEEL_NAMES = [
+    "real",
+    "human",
+    "humanpath",
+    "nativewright",
+    "humaninput",
+    "geefox",
+    "definitely-not-a-robot",
+    "invisible-playwright",
+    "myuri-mouse",
+    "universal-web-api",
+    "human-browser-use",
+    "constant",
+]
+
 
 def compact(path):
     """Round to milliseconds and pixels, at most one point every 8 ms."""
@@ -43,7 +61,40 @@ def compact(path):
     return result
 
 
+def extract_scrolls():
+    """The first scrolls of the benchmark with a length in WHEEL_RANGE."""
+
+    def load(name):
+        return json.loads((WHEEL_WORK / f"{name}.json").read_text())
+
+    distances = [task["notches"] for task in load("tasks")]
+    kept = [i for i, n in enumerate(distances) if abs(n) in WHEEL_RANGE][:COUNT]
+    scrolls = {}
+    for name in WHEEL_NAMES:
+        recordings = load(name)
+        scrolls[name] = [
+            [
+                value
+                for time, amount in recordings[index]
+                for value in (
+                    round(1000 * (time - recordings[index][0][0])),
+                    round(amount, 2),
+                )
+            ]
+            for index in kept
+        ]
+    data = {
+        "source": "Scrolls of real people: AdSERP, https://zenodo.org/records/15236546 (CC BY 4.0), modified",
+        "notches": [distances[index] for index in kept],
+        "scrolls": scrolls,
+    }
+    (SITE / "assets" / "scrolling-benchmark.json").write_text(
+        json.dumps(data, separators=(",", ":"))
+    )
+
+
 def main():
+    extract_scrolls()
     tasks = json.loads((WORK / "tasks.json").read_text())[:COUNT]
     paths = {
         name: [

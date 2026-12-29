@@ -13,11 +13,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 
-from humanpath import generate
+from humanpath import browse, generate, scroll
+from humanpath.scrolling.library import load_library
 
 
 class Recorded(random.Random):
-    """Keeps every uniform number it hands out."""
+    """Keeps every uniform number it hands out.
+
+    Because it replaces ``random``, Python also derives whole numbers from it, and no longer
+    from ``getrandbits``.
+    """
 
     def random(self):
         value = super().random()
@@ -25,7 +30,7 @@ class Recorded(random.Random):
         return value
 
 
-def main():
+def movement_cases():
     pick = random.Random(7)
     cases = []
     for number in range(200):
@@ -58,8 +63,54 @@ def main():
                 "points": [[i, path.xs[i], path.ys[i], path.times[i]] for i in kept],
             }
         )
-    (HERE / "fixture.json").write_text(json.dumps(cases, separators=(",", ":")))
-    print(f"{len(cases)} cases, {sum(case['count'] for case in cases)} points")
+    return cases
+
+
+def scrolling_cases():
+    pick = random.Random(8)
+    people = load_library()
+    edges = [0, 1, -1, 2, -2, 5, 40, -40, 41, -41, 150, -150]
+    cases = []
+    for name, move, count, farthest in (
+        ("scroll", scroll, 240, 200),
+        ("browse", browse, 80, 80),
+    ):
+        for number in range(count):
+            notches = pick.choice([-1, 1]) * pick.choice(
+                [pick.randint(1, 15), pick.randint(1, farthest)]
+            )
+            if number < len(edges):
+                notches = edges[number]
+            person = pick.randrange(len(people)) if number % 3 == 1 else None
+            variability = round(pick.uniform(0, 2), 3) if number % 4 == 1 else 1
+            rng = Recorded(number)
+            result = move(
+                notches,
+                None if person is None else people[person],
+                variability=variability,
+                rng=rng,
+            )
+            assert sum(notch.step for notch in result) == notches
+            cases.append(
+                {
+                    "move": name,
+                    "notches": notches,
+                    "person": person,
+                    "variability": variability,
+                    "uniform": rng.__dict__.get("drawn", []),
+                    "times": [notch.time for notch in result],
+                    "steps": [notch.step for notch in result],
+                }
+            )
+    return cases
+
+
+def main():
+    assert Recorded._randbelow is random.Random._randbelow_without_getrandbits
+    fixture = {"movements": movement_cases(), "scrolling": scrolling_cases()}
+    (HERE / "fixture.json").write_text(json.dumps(fixture, separators=(",", ":")))
+    for name, cases in fixture.items():
+        print(f"{name}: {len(cases)} cases")
 
 
 if __name__ == "__main__":

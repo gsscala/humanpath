@@ -1,11 +1,11 @@
 [project]
 name = "humanpath"
-version = "0.1.0"
-description = "Human-like mouse trajectories from real recorded movements, in pure Python"
+version = "0.2.0"
+description = "Human-like mouse movements and scrolling from real recordings, in pure Python"
 readme = "README.md"
 license = "MIT AND CC-BY-4.0"
 license-files = ["LICENSE", "NOTICE"]
-keywords = ["mouse", "cursor", "trajectory", "human-like", "automation"]
+keywords = ["mouse", "cursor", "trajectory", "scrolling", "human-like", "automation"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",

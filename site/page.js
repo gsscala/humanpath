@@ -1,7 +1,7 @@
+import { fit, followPalette } from "./canvas.js";
 import { REPORT_RATE, decodeLibrary, generate } from "./humanpath.js";
 
 const $ = (selector) => document.querySelector(selector);
-const root = document.documentElement;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 // Paths are { xs, ys, times } everywhere, as in the Python package.
@@ -35,13 +35,6 @@ function speedsOf({ xs, ys }) {
   return smooth.map((step) => step * REPORT_RATE);
 }
 
-/** The colors of the current theme, for the canvases. */
-function readPalette() {
-  const style = getComputedStyle(root);
-  const read = (name) => style.getPropertyValue(name).trim();
-  return { ink: read("--ink"), pink: read("--pink"), halo: read("--halo") };
-}
-
 function setUpDemo() {
   const hero = $("#demo");
   const field = $(".hero-canvas");
@@ -52,7 +45,7 @@ function setUpDemo() {
   $(".targets").hidden = false;
   $(".readout").hidden = false;
 
-  let palette = readPalette();
+  const palette = followPalette(request);
   let library = null;
   let ready = null; // What to do once the recordings are here.
   let shown = []; // { path, speeds, color, faint, begin }, begin in seconds.
@@ -75,20 +68,6 @@ function setUpDemo() {
       size: box.width,
     };
   };
-
-  function fit(canvas) {
-    const scale = Math.min(2, devicePixelRatio || 1);
-    const { clientWidth: width, clientHeight: height } = canvas;
-    if (canvas.width !== Math.round(width * scale) || canvas.height !== Math.round(height * scale)) {
-      canvas.width = Math.round(width * scale);
-      canvas.height = Math.round(height * scale);
-    }
-    const context = canvas.getContext("2d");
-    context.setTransform(scale, 0, 0, scale, 0, 0);
-    context.clearRect(0, 0, width, height);
-    context.lineJoin = context.lineCap = "round";
-    return { context, width, height };
-  }
 
   function drawPointer(context, x, y) {
     context.save();
@@ -197,10 +176,6 @@ function setUpDemo() {
   function request() {
     frame ||= requestAnimationFrame(draw);
   }
-  root.addEventListener("themechange", () => {
-    palette = readPalette();
-    request();
-  });
   function show(items, startNow = true) {
     shown = items.map((item) => ({ begin: 0, ...item, speeds: speedsOf(item.path) }));
     if (startNow) clockStart = performance.now();

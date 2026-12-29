@@ -1,0 +1,183 @@
+{
+  "CloakBrowser": {
+    "url": "https://github.com/CloakHQ/CloakBrowser",
+    "commit": "7d79a59ed496c1bc5c3769ecb2fe897c2547267a",
+    "licence": "MIT"
+  },
+  "cloakbrowser-human": {
+    "url": "https://github.com/evelaa123/cloakbrowser-human",
+    "commit": "86458b25b756a98d5e5fa614cde72fccb7dbc38d",
+    "licence": "MIT"
+  },
+  "webcmd": {
+    "url": "https://github.com/agentrhq/webcmd",
+    "commit": "8aa354a6e89528390200a44c6298f7b212378118",
+    "licence": "Apache-2.0"
+  },
+  "pydoll": {
+    "url": "https://github.com/autoscrape-labs/pydoll",
+    "commit": "c9b6e6c5cd145cd11519f37f6e4a41309f7ef8f1",
+    "licence": "MIT"
+  },
+  "invisible-playwright": {
+    "url": "https://github.com/oss-invisible/core",
+    "commit": "c924d330cbadbb8b5caca6c7257bf23d802f543d",
+    "licence": "PolyForm-Noncommercial-1.0.0"
+  },
+  "Moltskin-Browser": {
+    "url": "https://github.com/yushui2022/Moltskin-Browser",
+    "commit": "e994625e2fa7d06a78c2446c850ebc18c441beac",
+    "licence": "MIT"
+  },
+  "ghost-cursor": {
+    "url": "https://github.com/Xetera/ghost-cursor",
+    "commit": "8a9e7a189fa37eeeea3838c1c136f02ff937e9d3",
+    "licence": "MIT"
+  },
+  "hero": {
+    "url": "https://github.com/ulixee/hero",
+    "commit": "9f89f92c1f7ff2a10537e8a5ca03454d1c0f6689",
+    "licence": "MIT"
+  },
+  "geefox": {
+    "url": "https://github.com/gee-fox/geefox",
+    "commit": "39d63527d96620d5f47776fb125d1b2e4057f954",
+    "licence": "GeeFox Non-Commercial 1.0"
+  },
+  "universal-web-api": {
+    "url": "https://github.com/lumingya/universal-web-api",
+    "commit": "8e8c67e93071aef387c1e97aa431cc8801029c0f",
+    "licence": "AGPL-3.0"
+  },
+  "HumanCursor": {
+    "url": "https://github.com/riflosnake/HumanCursor",
+    "commit": "39d33f387b953950ffc1035183c9609f7f87c2c8",
+    "licence": "MIT",
+    "wheel": false
+  },
+  "Chromix": {
+    "url": "https://github.com/xiaozhou26/Chromix",
+    "commit": "e463f15e8000bb55104fbdcab502c26a1514b10b",
+    "licence": "BSD-3-Clause"
+  },
+  "phantomwright": {
+    "npm": "phantomwright",
+    "version": "1.59.3",
+    "licence": "MIT"
+  },
+  "openchrome": {
+    "url": "https://github.com/shaun0927/openchrome",
+    "commit": "c33aa1685eaf417ee6268496334d8087e05b5364",
+    "licence": "MIT"
+  },
+  "emunium": {
+    "url": "https://github.com/DedInc/emunium",
+    "commit": "8bf9868a59d949082b16ae531e38b8924d996de2",
+    "licence": "MIT"
+  },
+  "Imposter": {
+    "url": "https://github.com/TheGP/Imposter",
+    "commit": "2cff14a0c560283d36971e9d266f237995036efa",
+    "licence": "MIT with Commons Clause",
+    "wheel": false
+  },
+  "humanjs": {
+    "url": "https://github.com/totigm/humanjs",
+    "commit": "d8f64261c076e46f75f83186b59ef2f0c5872eb3",
+    "licence": "MIT"
+  },
+  "definitely-not-a-robot": {
+    "url": "https://github.com/dougwithseismic/definitely-not-a-robot",
+    "commit": "5f2166ac2f2e56e6ee5110506e58184a7da8bdf7",
+    "licence": "MIT"
+  },
+  "myuri": {
+    "url": "https://github.com/JWriter20/myuri",
+    "commit": "59d3fc94346478c24b3e243fba5916ab2285c114",
+    "licence": "LGPL-3.0"
+  },
+  "ghost-scroll": {
+    "url": "https://github.com/Alverrt/ghost-scroll",
+    "commit": "217df448b40992a94d7d5ee90c33a61f9dc720f2",
+    "licence": "ISC",
+    "wheel": false
+  },
+  "Scroller": {
+    "url": "https://github.com/hayj/Scroller",
+    "commit": "4e757f4108b87d432fd52b0c9900a8271d27f7ff",
+    "licence": "MIT",
+    "wheel": false
+  },
+  "nativewright": {
+    "url": "https://github.com/lipski-lite/nativewright",
+    "commit": "8a3a458230263cd2b9ea76779884a04e3ae844ef",
+    "licence": "Apache-2.0"
+  },
+  "vibatchium": {
+    "url": "https://github.com/trueoriginlabs/vibatchium",
+    "commit": "88affca2df171e00c76569766c772fb797f330b3",
+    "licence": "Apache-2.0"
+  },
+  "nothingtoseehere": {
+    "url": "https://github.com/Super-44/nothingtoseehere",
+    "commit": "8f95b91ab5501303f22097dffa35020a4a77a0c2",
+    "licence": "Apache-2.0"
+  },
+  "shy-mouse": {
+    "url": "https://github.com/AB6162/shy-mouse-playwright",
+    "commit": "e0c07ae45ff9835b40c7d18708d5583b1d490f6f",
+    "licence": "MIT"
+  },
+  "wayfern-humanize": {
+    "url": "https://github.com/zhom/wayfern-humanize",
+    "commit": "12ff9c63da48011355654ad384f3cd4c06031ad1",
+    "licence": "MIT"
+  },
+  "playwright-cursor-humanizer": {
+    "url": "https://github.com/orangetiger6/playwright-cursor-humanizer",
+    "commit": "55986eedf7c98d1421ea23b2f1948f1487e0732a",
+    "licence": "MIT"
+  },
+  "human-behavior-playwright": {
+    "url": "https://github.com/waxei/human_behavior_playwright",
+    "commit": "a016a63165af83501f1ef864688600533d9b1609",
+    "licence": "MIT"
+  },
+  "human-browser-use": {
+    "url": "https://github.com/andyless/human-browser-use",
+    "commit": "c493412e4f0923369f6526ebde942d0f46ad8a59",
+    "licence": "MIT"
+  },
+  "HumaniPy": {
+    "url": "https://github.com/ShreenidhiHD/HumaniPy",
+    "commit": "56434d76b88ed1d9ad0cd1052c821783f8e4a3e3",
+    "licence": "MIT",
+    "wheel": false
+  },
+  "HumanScroll": {
+    "url": "https://github.com/KrAsH-CoD3/HumanScroll",
+    "commit": "911f7f6c6e4225a5b4f27237a62f6ebf593329de",
+    "licence": "MIT"
+  },
+  "human-control.js": {
+    "url": "https://github.com/seonggukchoi/human-control.js",
+    "commit": "0eef3ebc0913830e0fe639da85764af40c78cc33",
+    "licence": "none"
+  },
+  "human-behavior-simulation-kit": {
+    "url": "https://github.com/DSAXXx54/human-behavior-simulation-kit",
+    "commit": "e9a549e919d42f339fe5782698437fad8ad7414b",
+    "licence": "MIT",
+    "wheel": false
+  },
+  "human-cursor": {
+    "url": "https://github.com/iamashishk/human-cursor",
+    "commit": "b60705c80f7f9ebffbfab428fa0074e659e603e6",
+    "licence": "MIT"
+  },
+  "humaninput": {
+    "url": "https://github.com/towa0/humaninput",
+    "commit": "cabb7b9e944b058dc2649d1812a3482785601b0f",
+    "licence": "MIT"
+  }
+}

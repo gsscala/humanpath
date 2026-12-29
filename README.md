@@ -5,9 +5,9 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://github.com/gsscala/humanpath/blob/main/pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue)](https://github.com/gsscala/humanpath/blob/main/LICENSE)
 
-humanpath generates mouse movements that look like a person made them. Each one starts
-from a real recording and is adapted to your start point and target. It is pure Python,
-has no dependencies, and takes about a millisecond per movement.
+humanpath generates mouse movements and wheel scrolling that look like a person made them.
+Each one starts from a real recording and is adapted to where you want to go. It is pure
+Python, has no dependencies, and takes about a millisecond per movement.
 
 [Website and live demo](https://humanpath.gsscala.com) |
 [Benchmark](https://github.com/gsscala/humanpath/tree/main/benchmark) |
@@ -35,11 +35,22 @@ for x, y, seconds in path.points():
     ...
 ```
 
-humanpath only computes paths. To move a real pointer, use
+To scroll, say how many notches the wheel should turn:
+
+```python
+from humanpath import scroll
+
+for time, step in scroll(12):  # Negative numbers scroll up.
+    ...  # Turn the wheel one notch: down if step is 1, up if it is -1.
+```
+
+humanpath only computes when and where. To move a real pointer, use
 [human-input](https://github.com/gsscala/human-input), which is built on it, or pass the
-points to any automation library.
+results to any automation library.
 
 ## Comparison with other generators
+
+### Mouse movements
 
 We trained a classifier to tell generated movements from real ones and tested it on people
 it had not seen. The score is ROC AUC, so lower is better: at 0.50 the classifier is
@@ -71,8 +82,8 @@ while other runs were going.
 Some context for reading the table:
 
 - The web browsing column is the neutral test. It uses
-  [AdSERP](https://zenodo.org/records/15236546), which humanpath has never seen. That
-  dataset doesn't record target sizes, so we assumed 40 pixels.
+  [AdSERP](https://zenodo.org/records/15236546), whose pointer movements humanpath has
+  never seen. That dataset doesn't record target sizes, so we assumed 40 pixels.
 - The pointing column favors humanpath. The people tested are not in its library, but they
   did the same task as the people who are.
 - The lead over MIME-mouse on web browsing is small: 0.05, with a 95% interval of 0.02 to
@@ -81,6 +92,73 @@ Some context for reading the table:
   that sees many movements would do better than one that sees a single movement.
 - We didn't test commercial bot detection, which also looks at far more than the mouse.
 - ABCurves is made for games, so we had to guess its pixel scale.
+
+### Scrolling
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gsscala/humanpath/main/docs/scrolling-dark.svg">
+  <img alt="Ten scrolls by real people, humanpath, nativewright, CloakBrowser, humanjs, and ghost-cursor, with a mark for every wheel event. People and humanpath turn the wheel in uneven strokes. humanjs sends a dense stream of events and ghost-cursor a single one." src="https://raw.githubusercontent.com/gsscala/humanpath/main/docs/scrolling-light.svg">
+</picture>
+
+*The same ten scrolls of 7 to 10 notches, picked at random. Each mark is a wheel event.*
+
+We tested 35 other tools in the same way. This classifier sees when each wheel event
+arrives and in which direction it goes.
+
+| Generator | Approach | Product search | Office work |
+| --- | --- | ---: | ---: |
+| *Another real person* | | *0.63* | *0.47* |
+| **humanpath** | Recorded scrolls | **0.66** | **0.95** |
+| [nativewright](https://github.com/lipski-lite/nativewright) | Flicks with recorded statistics | 0.95 | 0.98 |
+| [humaninput](https://github.com/towa0/humaninput) | Random delays, faster midway | 0.96 | 0.99 |
+| [geefox](https://github.com/gee-fox/geefox) | Steps that speed up and slow down | 0.96 | 0.99 |
+| [definitely-not-a-robot](https://github.com/dougwithseismic/definitely-not-a-robot) | Bursts and pauses | 0.97 | 0.99 |
+| [invisible-playwright](https://github.com/oss-invisible/core) | Notches at 55 to 115 ms | 0.98 | 0.99 |
+| [Myuri](https://github.com/JWriter20/myuri), mouse wheel mode | Fitted wheel model | 0.99 | 1.00 |
+| [universal-web-api](https://github.com/lumingya/universal-web-api) | Steps at random delays | 0.99 | 0.99 |
+| [human-browser-use](https://github.com/andyless/human-browser-use) | Flick with inertia | 0.99 | 1.00 |
+| 28 others, listed below | | 1.00 | 0.98 to 1.00 |
+
+The others are [Chromix](https://github.com/xiaozhou26/Chromix),
+[CloakBrowser](https://github.com/CloakHQ/CloakBrowser),
+[cloakbrowser-human](https://github.com/evelaa123/cloakbrowser-human),
+[emunium](https://github.com/DedInc/emunium),
+[ghost-cursor](https://github.com/Xetera/ghost-cursor),
+[ghost-scroll](https://github.com/Alverrt/ghost-scroll),
+[hero](https://github.com/ulixee/hero),
+[human-behavior-playwright](https://github.com/waxei/human_behavior_playwright),
+[human-behavior-simulation-kit](https://github.com/DSAXXx54/human-behavior-simulation-kit),
+[human-control.js](https://github.com/seonggukchoi/human-control.js),
+[human-cursor](https://github.com/iamashishk/human-cursor),
+[HumanCursor](https://github.com/riflosnake/HumanCursor),
+[HumaniPy](https://github.com/ShreenidhiHD/HumaniPy),
+[humanjs](https://github.com/totigm/humanjs),
+[HumanScroll](https://github.com/KrAsH-CoD3/HumanScroll),
+[Imposter](https://github.com/TheGP/Imposter),
+[Moltskin-Browser](https://github.com/yushui2022/Moltskin-Browser),
+Myuri in its default touchpad mode,
+[nothingtoseehere](https://github.com/Super-44/nothingtoseehere),
+[openchrome](https://github.com/shaun0927/openchrome),
+[phantomwright](https://www.npmjs.com/package/phantomwright),
+[playwright-cursor-humanizer](https://github.com/orangetiger6/playwright-cursor-humanizer),
+[pydoll](https://github.com/autoscrape-labs/pydoll),
+[Scroller](https://github.com/hayj/Scroller),
+[shy-mouse](https://github.com/AB6162/shy-mouse-playwright),
+[vibatchium](https://github.com/trueoriginlabs/vibatchium),
+[wayfern-humanize](https://github.com/zhom/wayfern-humanize),
+[webcmd](https://github.com/agentrhq/webcmd).
+
+Some context for this table:
+
+- The product search column favors humanpath. The people tested are not in its library, but
+  they took part in the same study as the people who are.
+- The office work column is an independent dataset, but a flawed one. Even real people from
+  the first study score 0.95 on it, probably because it was recorded over a remote desktop
+  connection that changed the timing.
+- A neural network that reads the notches one by one agrees: 0.59 for humanpath, 0.53 for
+  another person, and 0.88 for the best of the five tools we tried it on.
+- Everyone tested used a mouse wheel. Tools that imitate a touchpad, such as Myuri by
+  default and playwright-cursor-humanizer, look different on purpose.
 
 You can [rerun all of this or add a generator](https://github.com/gsscala/humanpath/tree/main/benchmark).
 
@@ -130,7 +208,7 @@ Passing a seeded `rng` also makes the results repeatable.
 | `duration_limits` | `(0.01, 5.0)` | Shortest and longest movement in seconds, before `speed` |
 | `rng` | shared | A `random.Random` to draw from |
 
-### The result
+### The path
 
 `generate` returns a `Trajectory` with three lists, `xs`, `ys`, and `times`, at 125 points
 per second like a standard USB mouse. It also has `duration`, `points()`, and `speeds()`.
@@ -142,6 +220,37 @@ from humanpath.plotting import plot
 
 plot(path, (800, 450), 40).savefig("path.png")
 ```
+
+### Scrolling
+
+`scroll(notches)` goes to a place known in advance. Farther than 40 notches it takes several
+scrolls with short pauses in between. `browse(notches)` reads its way there: it stops to
+look and sometimes goes back a little.
+
+Both return a list of notches, each with a `time` in seconds since the first and a `step` of
+1 or -1. The list also has a `duration`. Going back is part of how people scroll, so there
+can be more notches than you asked for, but they always add up. With Playwright:
+
+```python
+import time
+from humanpath import browse
+
+start = time.perf_counter()
+for due, step in browse(30):
+    time.sleep(max(0, start + due - time.perf_counter()))
+    page.mouse.wheel(0, 100 * step)
+```
+
+One notch usually moves a page by 100 or 120 pixels. Both functions take these options:
+
+| Parameter | Default | Meaning |
+| --- | --- | --- |
+| `person` | anybody | Whose recordings to use, from `humanpath.scrolling.choose_person()` |
+| `variability` | `1.0` | How far to stray from the recorded times; 0 is not at all |
+| `rng` | new | A `random.Random` to draw from |
+
+Keep one `person` for a whole session, since some people turn the wheel several times as
+fast as others.
 
 ## How it works
 
@@ -155,13 +264,21 @@ timing, curvature, and landing point, so paths don't repeat. The hesitation, ove
 corrections come from the person who was recorded. For targets harder than any in the data,
 Fitts's law extends the duration and the corrections shrink with the target.
 
+For scrolling, the package has 10,433 scrolls by 34 people who looked for products on search
+result pages. It picks one of about the right length, preferably in the same direction, and
+adds or removes notches in the middle. That keeps how the person started and slowed down.
+`browse` also follows their pauses and the order in which they went up and down.
+
 ## Limits
 
 - The recordings were made in browsers at 60 Hz. Paths have 125 points per second, but
   nothing finer than the recordings is modeled.
 - The recordings cover targets between 3 and 19 target widths away. Anything outside that
   range is extrapolated.
-- Dragging, scrolling, and idle movement are not covered.
+- Scrolling is for mouse wheels. Touchpads and touchscreens, which glide, are not covered.
+- The scrolling recordings are from one kind of page. The longest scroll without a pause has
+  23 notches, so longer ones repeat parts of a recording.
+- Dragging and idle movement are not covered.
 
 ## Contributing
 
@@ -173,6 +290,7 @@ Bug reports and new generators for the benchmark are welcome. See
 The code is under the [MIT license](https://github.com/gsscala/humanpath/blob/main/LICENSE).
 The recordings in `movements.bin` are adapted from Freihaut and Göritz,
 [Longitudinal Study about the relationship between computer mouse usage and emotional
-states](https://zenodo.org/records/6559329), under
+states](https://zenodo.org/records/6559329), and those in `scrolling.bin` from Latifzadeh,
+Gwizdka, and Leiva, [AdSERP](https://zenodo.org/records/15236546). Both are under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See
 [NOTICE](https://github.com/gsscala/humanpath/blob/main/NOTICE).

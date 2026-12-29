@@ -8,9 +8,11 @@ uv run ruff check
 uv run ruff format
 ```
 
-`tests/golden.json` holds the exact output for fixed seeds. If you change how paths are
-generated on purpose, run `uv run tests/update_golden.py` and include benchmark scores
-from before and after. [benchmark/README.md](benchmark/README.md) explains how to get them.
+`tests/golden.json` and `tests/golden_scrolling.json` hold the exact output for fixed
+seeds. If you change how paths or scrolls are generated on purpose, run
+`uv run tests/update_golden.py` or `uv run tests/update_golden_scrolling.py` and include
+benchmark scores from before and after. [benchmark/README.md](benchmark/README.md) and
+[benchmark/scrolling/README.md](benchmark/scrolling/README.md) explain how to get them.
 
 To add a generator to the comparison, see
 [Adding a generator](benchmark/README.md#adding-a-generator).

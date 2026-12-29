@@ -16,7 +16,7 @@ export const REPORT_RATE = 125;
 
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 
-/** Same algorithm as Python's random.gauss, on top of any uniform source. */
+/** Same algorithms as in Python's random module, on top of any uniform source. */
 export class Rng {
   constructor(uniform = Math.random) {
     this.random = uniform;
@@ -33,17 +33,46 @@ export class Rng {
     }
     return z;
   }
+  uniform(low, high) {
+    return low + (high - low) * this.random();
+  }
+  /** Python's _randbelow, as it works when only random() is given. */
+  below(count) {
+    const most = 2 ** 53;
+    const limit = (most - (most % count)) / most;
+    let drawn = this.random();
+    while (drawn >= limit) drawn = this.random();
+    return Math.floor(drawn * most) % count;
+  }
+  integer(low, high) {
+    return low + this.below(high - low + 1);
+  }
+  choice(items) {
+    return items[this.below(items.length)];
+  }
+  weightedChoice(items, weights) {
+    let total = 0;
+    const cumulative = weights.map((weight) => (total += weight));
+    const drawn = this.random() * total;
+    const picked = firstIndex(cumulative, (c) => c > drawn);
+    return items[Math.min(picked, items.length - 1)];
+  }
 }
 
-/** Decode movements.bin: one line of JSON, then zlib-compressed int16 values. */
-export async function decodeLibrary(buffer) {
+/** Read a data file of the package: one line of JSON, then zlib-compressed numbers. */
+export async function unpack(buffer) {
   const bytes = new Uint8Array(buffer);
   const newline = bytes.indexOf(10);
   const header = JSON.parse(new TextDecoder().decode(bytes.subarray(0, newline)));
   const stream = new Blob([bytes.subarray(newline + 1)])
     .stream()
     .pipeThrough(new DecompressionStream("deflate"));
-  const view = new DataView(await new Response(stream).arrayBuffer());
+  return { header, view: new DataView(await new Response(stream).arrayBuffer()) };
+}
+
+/** Decode movements.bin, which holds int16 values. */
+export async function decodeLibrary(buffer) {
+  const { header, view } = await unpack(buffer);
   const values = new Int16Array(view.byteLength / 2);
   for (let i = 0; i < values.length; i++) values[i] = view.getInt16(2 * i, true);
 

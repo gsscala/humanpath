@@ -1,6 +1,7 @@
 # Benchmark
 
-Measures how easily a classifier tells generated movements from real ones. Everything is
+Measures how easily a classifier tells generated movements from real ones. Scrolling has
+[its own benchmark](scrolling/README.md). Everything is
 written to `benchmark/work/`. Run the commands from the repository root.
 
 1. Download the recordings (62 MB):

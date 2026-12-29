@@ -41,5 +41,6 @@ jobs:
       - name: Check that the demo has the same recordings and gives the same results
         run: |
           cmp src/humanpath/data/movements.bin site/assets/movements.bin
+          cmp src/humanpath/data/scrolling.bin site/assets/scrolling.bin
           uv run --locked site/dev/make_fixture.py
           node site/dev/port.mjs

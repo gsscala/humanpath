@@ -1,0 +1,6 @@
+aiohttp
+numpy
+pydantic
+scipy
+typing_extensions
+websockets
