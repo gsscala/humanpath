@@ -11,6 +11,10 @@ other scrolling tools. Each movement starts from a real recording and is adapted
 you want to go. It is pure Python, has no dependencies, and takes about a millisecond per
 movement.
 
+**Want to control a browser or a desktop?** Use
+[humanhands](https://humanhands.gsscala.com). It moves, clicks, scrolls, and types with
+humanpath and [humankeys](https://humankeys.gsscala.com).
+
 [Website and live demo](https://humanpath.gsscala.com) |
 [Benchmark](https://github.com/gsscala/humanpath/tree/main/benchmark) |
 [Changelog](https://github.com/gsscala/humanpath/blob/main/CHANGELOG.md)
